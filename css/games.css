@@ -68,9 +68,9 @@ body.games-page {
 
 /* Hover lift and glow matching index.html */
 .game-card-featured:hover {
-  border-color: rgba(0, 210, 255, 0.4) !important;
+  border-color: rgba(61,139,255, 0.4) !important;
   transform: translateY(-5px) !important;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 210, 255, 0.25) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(61,139,255, 0.25) !important;
 }
 
 /* Stretch wrapper to take 100% space behind everything else */
@@ -171,7 +171,7 @@ body.games-page {
   margin-bottom: 32px;
   padding: 24px;
   background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(61,139,255, 0.1);
   border-radius: 8px;
 }
 
@@ -230,9 +230,9 @@ body.games-page {
 }
 
 .filter-btn:hover {
-  border-color: rgba(0, 212, 255, 0.5);
+  border-color: rgba(61,139,255, 0.5);
   color: #fff;
-  background: rgba(0, 212, 255, 0.05);
+  background: rgba(61,139,255, 0.05);
 }
 
 .filter-btn.active {
@@ -240,7 +240,7 @@ body.games-page {
   color: #000;
   background: var(--neon-blue);
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(61,139,255, 0.3);
 }
 
 .games-count {
@@ -349,15 +349,15 @@ body.games-page {
 }
 
 .tag-type {
-  background: rgba(168, 85, 247, 0.12);
-  color: #c084fc;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  background: rgba(220,38,62, 0.12);
+  color: #ff6b81;
+  border: 1px solid rgba(220,38,62, 0.25);
 }
 
 .tag-players {
-  background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
-  border: 1px solid rgba(0, 212, 255, 0.25);
+  background: rgba(61,139,255, 0.1);
+  color: #3d8bff;
+  border: 1px solid rgba(61,139,255, 0.25);
 }
 
 .game-consoles {
@@ -377,9 +377,9 @@ body.games-page {
 }
 
 .badge-ps4 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.2); }
-.badge-ps555 { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.2); }
-.badge-ps565 { background: rgba(0, 212, 255, 0.1); color: var(--neon-blue); border: 1px solid rgba(0, 212, 255, 0.2); }
-.badge-pspro { background: rgba(255, 45, 85, 0.1); color: #ff6b81; border: 1px solid rgba(255, 45, 85, 0.2); }
+.badge-ps555 { background: rgba(220,38,62, 0.15); color: #ff6b81; border: 1px solid rgba(220,38,62, 0.2); }
+.badge-ps565 { background: rgba(61,139,255, 0.1); color: var(--neon-blue); border: 1px solid rgba(61,139,255, 0.2); }
+.badge-pspro { background: rgba(255,45,77, 0.1); color: #ff6b81; border: 1px solid rgba(255,45,77, 0.2); }
 
 .game-card:hover {
   border-color: rgba(255, 255, 255, 0.06);
@@ -807,7 +807,7 @@ html, body {
   margin: auto;
   overflow-y: auto;
   background: #0d0f12;
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(61,139,255, 0.2);
   border-radius: 12px;
   box-sizing: border-box;
 }
@@ -854,4 +854,92 @@ html, body {
 }
 @media (hover: none) {
   .game-card-featured:hover, .game-card-featured:hover .card-img-wrapper img { transform: none !important; }
+}
+
+/* =========================================================
+   GAMES LIBRARY — compact toolbar, collapsible filters, uniform cards
+   (supersedes the older filter-wrapper / card rules above)
+   ========================================================= */
+body.games-page .games-section{max-width:1280px;margin:0 auto;padding:8px 16px 72px}
+.g-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.g-toolbar .search-bar-box{
+  grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;min-height:50px;padding:0 12px;
+  background:#0b1222;border:1px solid rgba(140,165,220,.22);border-radius:3px;
+}
+.g-toolbar .search-bar-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,139,255,.2)}
+.g-toolbar .search-bar-box input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;height:48px}
+.g-toolbar .search-bar-box input::-webkit-search-cancel-button{filter:invert(1)}
+.counter-badge{font-size:.72rem;font-weight:700;letter-spacing:.5px;color:#9ec1ff;white-space:nowrap}
+.filter-toggle{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:0;padding:0 12px;cursor:pointer;
+  background:rgba(61,139,255,.1);border:1px solid rgba(61,139,255,.7);border-radius:3px;color:#fff;
+  font-family:var(--font-display)!important;font-weight:700;font-size:.68rem;letter-spacing:1.2px;
+}
+.filter-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
+.filter-toggle[aria-expanded="true"]{background:rgba(61,139,255,.22)}
+.ft-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:.7rem}
+.ft-count[hidden]{display:none}
+.g-toolbar .sort-box{display:flex;align-items:center;gap:8px;min-width:0;padding:0;background:none;border:0}
+.g-toolbar .sort-label{display:none}
+.g-toolbar .sort-dropdown{width:100%;min-width:0;min-height:48px;padding:0 12px;background:#0b1222;color:#fff;border:1px solid rgba(140,165,220,.22);border-radius:3px;font-size:16px}
+
+.active-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:0}
+.active-chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid rgba(61,139,255,.6);background:rgba(61,139,255,.12);color:#fff;border-radius:18px;font-size:.82rem;font-weight:600;cursor:pointer}
+.chip i{font-style:normal;color:#ff8fa0;font-size:1.1rem;line-height:1}
+.chip-clear{border-color:rgba(255,45,77,.6);background:rgba(255,45,77,.1);color:#ffb3be}
+
+/* collapsible panel: animates height 0 → auto with grid-rows (no layout-thrashing JS) */
+.filter-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease-out),visibility 0s .3s}
+.filter-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s var(--ease-out)}
+.fp-inner{overflow:hidden;min-height:0}
+.filter-panel.open .fp-inner{padding:14px 0 4px}
+.fp-group{margin-bottom:16px}
+.fp-group .filter-label{font-size:.7rem;letter-spacing:2px;margin:0 0 8px;color:#8db6ff}
+.fp-group .filter-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fp-group .filter-btn{min-height:44px;padding:0 14px;font-size:.74rem;flex:0 0 auto;border-radius:3px}
+.fp-group .filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.fp-actions{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:4px 0 6px}
+.fp-clear,.fp-done{min-height:50px;cursor:pointer;font-family:var(--font-display)!important;font-weight:700;font-size:.7rem;letter-spacing:1.2px;border-radius:3px}
+.fp-clear{padding:0 16px;background:none;border:1px solid rgba(140,165,220,.35);color:#cfe0ff}
+.fp-done{background:linear-gradient(135deg,var(--red),var(--crimson));border:0;color:#fff}
+body.games-page .games-count{margin:14px 0 12px;font-size:.9rem;color:#9ba6bb}
+
+/* uniform card grid: 2 columns on phones */
+body.games-page .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+body.games-page .game-card{
+  display:flex;flex-direction:column;min-width:0;height:100%;padding:0;cursor:pointer;overflow:hidden;
+  background:#0b1222;border:1px solid rgba(140,165,220,.16);border-radius:3px;transform:none;box-shadow:none;
+  transition:border-color .2s,transform .2s;
+}
+body.games-page .game-card:active{transform:scale(.985)}
+body.games-page .game-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a1226;flex:none;height:auto}
+body.games-page .game-thumb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
+body.games-page .game-info{display:flex;flex-direction:column;gap:2px;padding:8px 9px 9px;min-width:0;flex:1}
+body.games-page .game-title{font-weight:700;font-size:.9rem;line-height:1.22;color:#fff;min-height:2.44em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+body.games-page .game-meta{font-size:.74rem;color:#9ba6bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.games-page .game-consoles{display:flex;flex-wrap:nowrap;gap:5px;margin-top:auto;padding-top:5px;overflow:hidden}
+body.games-page .game-console-badge{font-size:.62rem;font-weight:700;padding:2px 6px;letter-spacing:.4px;border-radius:2px;white-space:nowrap}
+@media (hover:hover){body.games-page .game-card:hover{border-color:var(--red)}}
+
+@media (min-width:600px){body.games-page .games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+/* tablet & desktop: toolbar in one row, filters always visible as a compact bar */
+@media (min-width:768px){
+  .g-toolbar{grid-template-columns:minmax(0,1fr) 180px}
+  .filter-toggle{display:none}
+  .filter-panel,.filter-panel.open{grid-template-rows:1fr;visibility:visible}
+  .fp-inner{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;padding:16px 0 4px!important}
+  .fp-group{margin:0}
+  .fp-actions{margin:0 0 0 auto}
+  .fp-done{display:none}
+  .fp-group .filter-btn{min-height:38px;padding:0 12px}
+  body.games-page .games-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1200px){body.games-page .games-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* the 'Most Played' strip duplicates the home rail; on phones the library starts immediately */
+@media (max-width:767px){body.games-page .most-played-section{display:none}}
+@media (max-width:767px){
+  body.games-page .page-hero{padding:28px 20px 14px}
+  body.games-page .page-hero .section-sub{font-size:.98rem;margin-top:8px}
 }

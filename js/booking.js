@@ -1,36 +1,43 @@
-// ===================== BOOKING / WHATSAPP FORM =====================
+// ===================== WHATSAPP BOOKING (booking page + home quick-book) =====================
 (function () {
+  'use strict';
   const WA_NUMBER = '919962270902';
-  const form = document.getElementById('bookingForm');
-  if (!form) return;
-  const err = document.getElementById('bookError');
-  const phoneEl = document.getElementById('bookPhone');
 
-  function showError(msg) {
-    err.textContent = msg; err.hidden = false;
-    phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus();
+  // Returns the 10-digit Indian mobile, or null. Accepts +91 / 91 / 0 prefixes, spaces and dashes.
+  function normalisePhone(raw) {
+    let d = String(raw).replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? d : null;
   }
-  // Builds the exact WhatsApp message (same wording as before) and URL-encodes every part,
-  // so names containing &, #, + or emoji can no longer truncate or corrupt the message.
+  // Same message wording as before; every part is URL-encoded so & # + and emoji survive.
   window.buildBookingUrl = function (v) {
     const msg = `Hello LVL Gaming Café! I'd like to book a slot.\n\nName: ${v.name || '(not provided)'}\nPhone: ${v.phone}\nConsole: ${v.console_ || 'Not specified'}\nPreferred Time: ${v.time || 'Flexible'}\n\nPlease confirm availability. Thank you!`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const phone = phoneEl.value.trim();
-    const digits = phone.replace(/\D/g, '');
-    if (!digits) return showError('Please enter your phone number.');
-    if (digits.length < 10) return showError('Please enter a valid phone number (at least 10 digits).');
-    err.hidden = true; phoneEl.removeAttribute('aria-invalid');
-    const url = window.buildBookingUrl({
-      name: document.getElementById('bookName').value.trim(),
-      phone,
-      console_: document.getElementById('bookConsole').value,
-      time: document.getElementById('bookTime').value.trim()
+
+  document.querySelectorAll('form[data-booking-form]').forEach(form => {
+    const f = n => form.elements[n];
+    const err = form.querySelector('.form-error');
+    const ok = form.querySelector('.form-status');
+    const phoneEl = f('phone');
+    const fail = msg => { ok.hidden = true; err.textContent = msg; err.hidden = false; phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus(); };
+    const clear = () => { err.hidden = true; phoneEl.removeAttribute('aria-invalid'); };
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = phoneEl.value.trim();
+      if (!raw) return fail('Please enter your phone number.');
+      const num = normalisePhone(raw);
+      if (!num) return fail('Enter a valid 10-digit mobile number (for example 98765 43210).');
+      clear();
+      const url = window.buildBookingUrl({ name: f('name').value.trim(), phone: '+91 ' + num.slice(0, 5) + ' ' + num.slice(5), console_: f('console').value, time: f('time').value.trim() });
+      const w = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!w) { window.location.href = url; return; }   // pop-up blocked → same tab
+      // honest feedback: we opened WhatsApp, we have not booked anything
+      ok.textContent = 'WhatsApp opened with your request. Send the message to complete it. Your slot is confirmed only when the café replies.';
+      ok.hidden = false;
     });
-    const w = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!w) window.location.href = url; // pop-up blocked → navigate in the same tab
+    phoneEl.addEventListener('input', clear);
   });
-  phoneEl.addEventListener('input', () => { err.hidden = true; phoneEl.removeAttribute('aria-invalid'); });
 })();

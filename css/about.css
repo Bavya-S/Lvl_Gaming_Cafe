@@ -14,7 +14,7 @@
   position: absolute;
   width: 110%;
   height: 110%;
-  border: 1px solid rgba(0,212,255,0.15);
+  border: 1px solid rgba(61,139,255,0.15);
   border-radius: 50%;
   animation: ringRotate 10s linear infinite;
   /* ADD THIS line to make it click-through */
@@ -25,7 +25,7 @@
   position: absolute;
   width: 130%;
   height: 130%;
-  border: 1px solid rgba(168,85,247,0.1);
+  border: 1px solid rgba(220,38,62,0.1);
   border-radius: 50%;
   animation: ringRotate 15s linear infinite reverse;
   /* ADD THIS line to make it click-through */
@@ -47,12 +47,12 @@
 }
 .about-visual-ring{
   position:absolute;width:110%;height:110%;
-  border:1px solid rgba(0,212,255,0.15);border-radius:50%;
+  border:1px solid rgba(61,139,255,0.15);border-radius:50%;
   animation:ringRotate 10s linear infinite;
 }
 .about-visual-ring2{
   position:absolute;width:130%;height:130%;
-  border:1px solid rgba(168,85,247,0.1);border-radius:50%;
+  border:1px solid rgba(220,38,62,0.1);border-radius:50%;
   animation:ringRotate 15s linear infinite reverse;
 }
 @keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -65,7 +65,7 @@
 }
 .map-section h2{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:3px;margin-bottom:20px;color:var(--neon-blue)}
 .map-wrapper{
-  border:1px solid rgba(0,212,255,0.2);
+  border:1px solid rgba(61,139,255,0.2);
   border-radius:4px;overflow:hidden;
   position:relative;
 }
@@ -106,7 +106,7 @@
 .contact-item:hover .contact-value a, 
 .contact-item:hover .contact-value {
   color:var(--neon-blue) !important;
-  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 8px rgba(61,139,255, 0.4);
   transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
@@ -132,8 +132,8 @@
     scroll-behavior: smooth;
     border-radius: 16px;
     background: rgba(0,0,0,0.4);
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
-    border: 1px solid rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 30px rgba(61,139,255, 0.15);
+    border: 1px solid rgba(61,139,255, 0.2);
     -webkit-overflow-scrolling: touch;
     width: 100%;
   }

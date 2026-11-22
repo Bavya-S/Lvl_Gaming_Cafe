@@ -3,7 +3,7 @@
    ========================================================= */
 
 /* ===================== FEATURES STRIP ===================== */
-.features-band{background:rgba(0,212,255,0.04);border-top:1px solid rgba(0,212,255,0.1);border-bottom:1px solid rgba(0,212,255,0.1)}
+.features-band{background:rgba(61,139,255,0.04);border-top:1px solid rgba(61,139,255,0.1);border-bottom:1px solid rgba(61,139,255,0.1)}
 .features-strip{
   padding:40px 2rem;
   display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
@@ -23,7 +23,7 @@
 .why-card{padding:28px 24px;cursor:default;}
 .why-card .card-number{
   font-family:var(--font-display);font-size:3rem;font-weight:900;
-  color:rgba(0,212,255,0.1);line-height:1;margin-bottom:12px;
+  color:rgba(61,139,255,0.1);line-height:1;margin-bottom:12px;
 }
 .why-card:hover .card-number{color:rgba(255,255,255,0.85)}
 .why-card:hover{box-shadow:none;border-color:rgba(255,255,255,0.08)}
@@ -40,7 +40,7 @@
 }
 .scroll-container::-webkit-scrollbar{height:6px}
 .scroll-container::-webkit-scrollbar-track{background:rgba(0,0,0,0.3)}
-.scroll-container::-webkit-scrollbar-thumb{background:var(--neon-blue,#00d4ff);border-radius:4px}
+.scroll-container::-webkit-scrollbar-thumb{background:var(--neon-blue,#3d8bff);border-radius:4px}
 .section-header-wrap{padding:0 20px}
 
 /* Reel cards */
@@ -57,14 +57,14 @@
   position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   border:0;cursor:pointer;color:#fff;font-family:var(--font-display);
   background:
-    radial-gradient(120% 70% at 50% 0%,rgba(0,212,255,.28),transparent 60%),
-    radial-gradient(90% 60% at 50% 100%,rgba(168,85,247,.28),transparent 65%),
+    radial-gradient(120% 70% at 50% 0%,rgba(61,139,255,.28),transparent 60%),
+    radial-gradient(90% 60% at 50% 100%,rgba(220,38,62,.28),transparent 65%),
     linear-gradient(180deg,#07101f,#02050c);
 }
 .reel-play{
   display:grid;place-items:center;width:68px;height:68px;border-radius:50%;
-  border:2px solid var(--neon-blue);background:rgba(0,212,255,.1);
-  box-shadow:0 0 28px rgba(0,212,255,.45),inset 0 0 18px rgba(0,212,255,.25);
+  border:2px solid var(--neon-blue);background:rgba(61,139,255,.1);
+  box-shadow:0 0 28px rgba(61,139,255,.45),inset 0 0 18px rgba(61,139,255,.25);
   transition:transform .3s var(--ease-out);
 }
 .reel-play svg{width:26px;height:26px;fill:var(--neon-blue);margin-left:4px}
@@ -74,7 +74,7 @@
   font-family:'Orbitron','LVL Rupee',sans-serif;font-size:0.9rem;color:#fff;
   margin:12px 0 4px 4px;letter-spacing:1px;text-transform:uppercase;
 }
-.media-tag{font-family:'Share Tech Mono','LVL Rupee',monospace;font-size:0.75rem;color:var(--neon-blue,#00d4ff);margin-left:4px;margin-bottom:4px}
+.media-tag{font-family:'Share Tech Mono','LVL Rupee',monospace;font-size:0.75rem;color:var(--neon-blue,#3d8bff);margin-left:4px;margin-bottom:4px}
 
 /* Review cards */
 .review-card{
@@ -84,7 +84,7 @@
 }
 .review-stars{color:#ffb800;font-size:1rem;margin-bottom:8px;letter-spacing:2px}
 .review-text{font-family:'Rajdhani','LVL Rupee',sans-serif;font-size:1rem;line-height:1.4;color:#e0e0e0;font-style:italic}
-.review-author{margin-top:20px;font-family:'Share Tech Mono','LVL Rupee',monospace;font-size:0.85rem;color:var(--neon-blue,#00d4ff);letter-spacing:1px}
+.review-author{margin-top:20px;font-family:'Share Tech Mono','LVL Rupee',monospace;font-size:0.85rem;color:var(--neon-blue,#3d8bff);letter-spacing:1px}
 .reviews-block{margin-top:40px}
 
 /* ===================== CONSOLE CARDS ===================== */
@@ -97,7 +97,7 @@
   font-family:'Rajdhani','LVL Rupee',sans-serif;font-size:1.05rem;
 }
 .price-tier-row:last-child{border-bottom:none}
-.price-amt{font-family:'Share Tech Mono','LVL Rupee',monospace;color:var(--neon-blue,#00d4ff);font-weight:600}
+.price-amt{font-family:'Share Tech Mono','LVL Rupee',monospace;color:var(--neon-blue,#3d8bff);font-weight:600}
 .console-note{text-align:center;font-family:'Share Tech Mono','LVL Rupee',monospace;font-size:0.8rem;color:var(--text-muted);margin-top:35px;letter-spacing:0.5px;line-height:1.5}
 
 .console-two-col-grid .glass-card.why-card{
@@ -106,8 +106,8 @@
 }
 @media (hover:hover){
   .console-two-col-grid .glass-card.why-card:hover{
-    border-color:var(--neon-blue,#00d4ff)!important;
-    box-shadow:0 0 15px rgba(0,212,255,.25),0 0 30px rgba(0,212,255,.1),inset 0 0 10px rgba(0,212,255,.1)!important;
+    border-color:var(--neon-blue,#3d8bff)!important;
+    box-shadow:0 0 15px rgba(61,139,255,.25),0 0 30px rgba(61,139,255,.1),inset 0 0 10px rgba(61,139,255,.1)!important;
     transform:translateY(-2px)!important;
   }
 }
@@ -120,56 +120,10 @@
   background:rgba(255,255,255,0.05);transition:all .3s ease!important;
   display:inline-flex;align-items:center;min-height:36px;
 }
-.view-details-link:active{background:rgba(0,210,255,.18);border-color:var(--neon-blue)}
+.view-details-link:active{background:rgba(61,139,255,.18);border-color:var(--neon-blue)}
 @media (hover:hover){
-  .view-details-link:hover{color:var(--neon-blue)!important;border-color:var(--neon-blue)!important;background:rgba(0,210,255,.1);box-shadow:0 0 10px rgba(0,210,255,.2)}
+  .view-details-link:hover{color:var(--neon-blue)!important;border-color:var(--neon-blue)!important;background:rgba(61,139,255,.1);box-shadow:0 0 10px rgba(61,139,255,.2)}
 }
-
-/* ===================== MOST PLAYED SLIDER (cards rendered by games.js) ===================== */
-.most-played-home{--mp-w:560px;--mp-h:320px;padding:30px 0 0}
-#homeMostPlayedGrid{
-  display:flex!important;gap:30px!important;
-  overflow-x:auto!important;overflow-y:visible!important;white-space:nowrap!important;
-  padding:40px 10px!important;scrollbar-width:none!important;
-  scroll-snap-type:x proximity;overscroll-behavior-x:contain;
-}
-#homeMostPlayedGrid::-webkit-scrollbar{display:none!important}
-#homeMostPlayedGrid > div,#homeMostPlayedGrid .card,#homeMostPlayedGrid .game-card{
-  display:inline-block!important;position:relative!important;
-  flex:0 0 var(--mp-w)!important;width:var(--mp-w)!important;min-width:var(--mp-w)!important;height:var(--mp-h)!important;
-  border-radius:16px!important;overflow:hidden!important;cursor:pointer!important;
-  scroll-snap-align:center;
-  transition:transform .4s ease,box-shadow .4s ease!important;
-}
-#homeMostPlayedGrid img,#homeMostPlayedGrid .card-image,#homeMostPlayedGrid .game-card-image{
-  width:100%!important;height:100%!important;position:absolute!important;top:0!important;left:0!important;
-  object-fit:cover!important;object-position:center 20%!important;z-index:1!important;
-  transition:transform .5s ease,opacity .5s ease!important;
-}
-#homeMostPlayedGrid > div > div:last-child,#homeMostPlayedGrid .card-details,#homeMostPlayedGrid .game-card-info{
-  position:absolute!important;bottom:0!important;left:0!important;right:0!important;height:60%!important;
-  padding:24px 32px!important;
-  background:linear-gradient(to top,rgba(10,14,23,.95) 0%,rgba(10,14,23,.6) 50%,rgba(10,14,23,0) 100%)!important;
-  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
-  white-space:normal!important;pointer-events:none!important;z-index:2!important;
-}
-@media (hover:hover){
-  #homeMostPlayedGrid > div:hover,#homeMostPlayedGrid .card:hover,#homeMostPlayedGrid .game-card:hover{
-    transform:translateY(-5px)!important;box-shadow:0 20px 40px rgba(0,0,0,.8),0 0 25px rgba(0,210,255,.25)!important;
-  }
-  #homeMostPlayedGrid > div:hover img,#homeMostPlayedGrid > div:hover .card-image{transform:scale(1.08)!important}
-}
-#homeMostPlayedGrid > div:active{transform:scale(.985)!important}
-
-/* ===================== CTA STRIP ===================== */
-.home-cta-strip{text-align:center;padding:100px 2rem 120px;max-width:800px;margin:0 auto}
-.home-cta-strip .neon-divider{margin-bottom:50px;height:2px;background:linear-gradient(90deg,transparent,var(--neon-blue),transparent);box-shadow:0 0 15px var(--neon-blue)}
-.cta-kicker{font-family:var(--font-mono);font-size:.9rem;color:var(--neon-blue);letter-spacing:6px;margin-bottom:16px;text-transform:uppercase;text-shadow:0 0 10px rgba(0,212,255,.4)}
-.cta-title{font-family:var(--font-display);font-size:clamp(1.75rem,5vw,3.5rem);font-weight:900;color:#fff;text-transform:uppercase;margin-bottom:40px;line-height:1.1}
-.cta-title .grad{background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple,#9d4edd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
-.cta-btn{padding:20px 48px;font-size:1.05rem;font-weight:800;letter-spacing:2px;color:#0a0e17;background:var(--neon-blue,#00d4ff);box-shadow:0 0 30px rgba(0,212,255,.4),inset 0 0 10px rgba(255,255,255,.5)}
-.cta-call{font-family:var(--font-mono);font-size:.95rem;color:var(--text-muted);letter-spacing:1px;margin-top:32px;line-height:1.9}
-.cta-call a{color:#fff;text-decoration:none;font-weight:700;border-bottom:2px dashed var(--neon-blue);padding:8px 0;white-space:nowrap;display:inline-block}
 
 /* ===================== PHONE LAYOUT ===================== */
 @media(max-width:767px){
@@ -186,13 +140,89 @@
   .scroll-container{gap:16px;padding:16px 20px 26px}
   .media-card{flex-basis:min(74vw,290px)}
   .review-card{flex-basis:min(80vw,310px);padding:18px 20px}
-  .most-played-home{--mp-w:min(84vw,360px);--mp-h:min(56vw,232px)}
-  #homeMostPlayedGrid{gap:14px!important;padding:24px 20px!important}
-  #homeMostPlayedGrid > div > div:last-child,#homeMostPlayedGrid .card-details,#homeMostPlayedGrid .game-card-info{padding:16px 18px!important}
-  .home-cta-strip{padding:64px 20px 72px}
-  .home-cta-strip .neon-divider{margin-bottom:36px}
-  .cta-kicker{letter-spacing:4px;font-size:.8rem}
-  .cta-title{margin-bottom:28px}
-  .cta-btn{padding:18px 28px;font-size:.95rem;width:100%;max-width:340px}
-  .cta-call{margin-top:24px;font-size:.88rem}
+}
+
+
+/* =========================================================
+   MOST PLAYED — poster rail (Netflix-style)
+   ========================================================= */
+.mp,.home-food,.quick-book{max-width:1200px;margin:0 auto;padding:44px 0 8px}
+.mp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:0 20px;margin-bottom:18px}
+.mp-all{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;
+  font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:1.6px;color:#cfe0ff;
+  border-bottom:2px solid var(--red);padding:4px 0;transition:color .2s,gap .2s;
+}
+.mp-all:hover{color:#fff;gap:12px}
+.mp-all-block{display:none}
+.mp-rail-wrap{position:relative}
+.mp-rail{
+  --pw:min(46vw,188px);
+  display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;
+  padding:18px 20px 26px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.mp-rail::-webkit-scrollbar{display:none}
+.poster{
+  position:relative;flex:0 0 var(--pw);width:var(--pw);margin-right:-16px;
+  scroll-snap-align:center;cursor:pointer;
+  transition:transform .35s var(--ease-out);transform-origin:50% 60%;
+  -webkit-tap-highlight-color:transparent;
+}
+.poster:last-child{margin-right:0}
+.poster-art{position:relative;aspect-ratio:2/3;overflow:hidden;background:#0a1226;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.poster-art img{display:block;width:100%;height:100%;object-fit:cover}
+.poster-art::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 52%,rgba(5,7,13,.92) 100%)}
+.poster-art::after{content:'';position:absolute;inset:0;z-index:2;background:#05070d;opacity:.5;transition:opacity .35s ease}
+.poster.is-focus{transform:scale(1.08);z-index:3}
+.poster.is-focus .poster-art::after{opacity:0}
+.poster.is-focus .poster-art{box-shadow:0 18px 38px rgba(0,0,0,.7),0 0 0 2px var(--red)}
+.poster-rank{
+  position:absolute;left:8px;bottom:6px;z-index:3;font-family:var(--font-display);font-weight:900;
+  font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:2px #fff;pointer-events:none;
+}
+.poster-meta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 10px 10px 54px;min-height:56px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.poster-meta h3{font-family:var(--font-display);font-weight:700;font-size:.62rem;letter-spacing:.6px;line-height:1.25;color:#fff;text-transform:uppercase;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.poster-meta p{font-size:.78rem;color:#aebbd6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-arrow{display:none}
+@media (hover:hover) and (min-width:1024px){
+  .mp-rail{--pw:200px;padding-inline:28px}
+  .mp-arrow{
+    display:grid;place-items:center;position:absolute;top:calc(50% - 22px);z-index:5;width:44px;height:64px;border:0;cursor:pointer;
+    background:rgba(5,7,13,.8);color:#fff;font-size:2rem;line-height:1;transition:background .2s;
+  }
+  .mp-arrow:hover{background:var(--red)}
+  .mp-prev{left:0}.mp-next{right:0}
+}
+
+/* =========================================================
+   FOOD AT LVL (home preview – same compact rows as the menu page)
+   ========================================================= */
+.home-food .food-grid{padding:0 20px}
+
+/* =========================================================
+   QUICK BOOKING
+   ========================================================= */
+.quick-book{padding:56px 20px 72px;display:grid;gap:22px;max-width:640px}
+.qb-copy .section-sub{margin-top:10px}
+.qb-call{color:#fff;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--red);text-decoration:none;padding:6px 0}
+.qb-form{padding:22px 18px}
+
+/* =========================================================
+   WHY LVL — desktop & tablet only. The content stays in the HTML; phones just don't show it.
+   ========================================================= */
+@media (max-width:767px){
+  .why-lvl{display:none}
+  .mp,.home-food{padding-top:34px}
+  .mp-all-block{display:flex;margin:0 20px;justify-content:center;border:1px solid rgba(61,139,255,.7);background:rgba(61,139,255,.08);border-bottom-width:1px;min-height:52px;padding:10px 16px}
+  .mp-head .mp-all{display:none}
+  .home-food .mp-head .mp-all{display:inline-flex}
+}
+@media (min-width:768px){
+  .mp,.home-food,.quick-book{padding-top:64px}
+  .mp-head{padding:0 2rem}
+  .home-food .food-grid{padding:0 2rem}
+  .quick-book{grid-template-columns:1fr 1fr;align-items:start;max-width:1200px;gap:48px;padding:80px 2rem 96px}
 }

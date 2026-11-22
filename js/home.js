@@ -9,7 +9,7 @@
   /* ---------- hero atmosphere: rising motes (pure CSS animation, no rAF loop) ---------- */
   const motes = document.getElementById('heroMotes');
   if (motes && !reduce.matches) {
-    const n = window.innerWidth < 700 ? 10 : 18, cols = ['#00d4ff', '#00d4ff', '#39ff14', '#a855f7'];
+    const n = window.innerWidth < 700 ? 9 : 16, cols = ['#3d8bff', '#3d8bff', '#ff2d4d'];
     const frag = document.createDocumentFragment();
     for (let i = 0; i < n; i++) {
       const m = document.createElement('i');
@@ -55,22 +55,6 @@
     let st = false;
     window.addEventListener('scroll', () => { if (st || !visible) return; st = true; requestAnimationFrame(() => { sy = clamp(window.scrollY, 0, 600) * 0.35; st = false; kick(); }); }, { passive: true });
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; hero.classList.toggle('is-offscreen', !visible); }).observe(hero);
-  })();
-
-  /* ---------- stat counters: animate to the exact printed value (no more "4" → "4+") ---------- */
-  (function counters() {
-    const nums = document.querySelectorAll('.hero-stat-num[data-count]');
-    if (!nums.length || reduce.matches || !('IntersectionObserver' in window)) return;
-    function run(el) {
-      const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1100;
-      (function step(t) {
-        const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        el.textContent = v + (p === 1 ? suf : '');
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
-    }
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); setTimeout(() => run(en.target), 1300); } }), { threshold: 0.6 });
-    nums.forEach(n => io.observe(n));
   })();
 
   /* ---------- video facades: the YouTube iframe is only created when tapped ---------- */

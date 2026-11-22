@@ -85,35 +85,60 @@ function generateStars(rating) {
 }
 
 // Helper: Render Home Page Most Played Section (if present)
-function renderHomeMostPlayed() {
-  const container = document.getElementById('homeMostPlayedGrid');
-  if (!container) return;
+// Curated top-10 for the home page. Poster crops (2:3) live in assets/games/poster/<slug>-360|540.webp,
+// generated from the high-resolution key art so they stay sharp (no stretching, no upscaling).
+const HOME_TOP = ["Marvel's Spider-Man 2", "God of War Ragnarök", "Ghost of Tsushima", "The Last of Us Part 1", "GTA 5", "RDR 2", "FC 26", "Mortal Kombat 1", "Spider-Man Miles Morales", "Uncharted Legacy of Thieves"];
+const HOME_POSTERS = {"Marvel's Spider-Man 2": "spiderman2", "God of War Ragnarök": "god-of-war-ragnarok", "Ghost of Tsushima": "ghost-of-tsushima", "The Last of Us Part 1": "tlou1", "GTA 5": "gta-5", "RDR 2": "rdr-2", "FC 26": "fc-26", "Mortal Kombat 1": "mk1", "Spider-Man Miles Morales": "spider-man-miles-morales", "Uncharted Legacy of Thieves": "uncharted"};
 
-  const featuredGames = GAMES.filter(g => g.popular).slice(0, 12);
-  container.innerHTML = featuredGames.map((g) => {
+function renderHomeMostPlayed() {
+  const rail = document.getElementById('homeMostPlayedGrid');
+  if (!rail) return;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const picks = HOME_TOP.map(n => GAMES.find(g => g.name === n)).filter(Boolean);
+  rail.innerHTML = picks.map((g, i) => {
+    const slug = HOME_POSTERS[g.name];
     const type = g.type.split('/')[0].trim();
-    return `<div class="game-card-featured home-most-played-card" data-game-name="${g.name}">
-      <div class="card-img-wrapper">
-        <img src="${webSrc(g.image,640)}" data-orig="${g.image || ''}" width="640" height="360" alt="${g.name}" loading="lazy" decoding="async" onerror="${imgFail}">
-        <div class="game-thumb-fallback" style="display:none; background:${gameBgs[type]||gameBgs.Adventure}; width:100%; height:100%; align-items:center; justify-content:center; position:absolute; inset:0;">
-          <div class="game-thumb-icon">${gameEmojis[type]||'🎮'}</div>
-        </div>
+    const pl = g.players === '1' ? '1 Player' : g.players === '2' ? '2 Players' : 'Multiplayer';
+    return `<article class="poster" role="listitem" tabindex="0" data-game-name="${esc(g.name)}" aria-label="${esc(g.name)}, ${esc(type)}. Open details">
+      <div class="poster-art">
+        <img ${i < 2 ? 'src="assets/games/poster/' + slug + '-360.webp"' : 'data-src="assets/games/poster/' + slug + '-360.webp"'} data-srcset="assets/games/poster/${slug}-360.webp 360w, assets/games/poster/${slug}-540.webp 540w" sizes="(min-width:1024px) 200px, 46vw" width="360" height="540" alt="" decoding="async">
+        <span class="poster-rank" aria-hidden="true">${i + 1}</span>
+        <div class="poster-meta"><h3>${esc(g.name)}</h3><p>${esc(type)} · ${pl}</p></div>
       </div>
-      <div class="card-info">
-        <h3>${g.name}</h3>
-        <p>${g.type}</p>
-      </div>
-    </div>`;
+    </article>`;
   }).join('');
 
-  container.querySelectorAll('.home-most-played-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const matchedGame = GAMES.find(g => g.name === card.dataset.gameName);
-      if (matchedGame) {
-        openGameModal(matchedGame);
-      }
-    });
-  });
+  // Poster art loads once the rail is close to the viewport, so it never competes with the hero for bandwidth.
+  const lazyImgs = [...rail.querySelectorAll('img[data-src]')];
+  const hydrate = img => { img.srcset = img.dataset.srcset; img.src = img.dataset.src; };
+  rail.querySelectorAll('img[src]').forEach(img => { img.srcset = img.dataset.srcset; });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lazyImgs.forEach(hydrate); io.disconnect(); } }, { rootMargin: '300px 0px' });
+    io.observe(rail);
+  } else lazyImgs.forEach(hydrate);
+  const open = el => { const g = GAMES.find(x => x.name === el.dataset.gameName); if (g) openGameModal(g); };
+  rail.addEventListener('click', e => { const p = e.target.closest('.poster'); if (p) open(p); });
+  rail.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('poster')) { e.preventDefault(); open(e.target); } });
+
+  // "focus" effect: the poster nearest the centre of the rail is lit and slightly enlarged
+  const posters = [...rail.querySelectorAll('.poster')];
+  let raf = 0;
+  const focus = () => {
+    raf = 0;
+    const r = rail.getBoundingClientRect(), mid = r.left + r.width / 2;
+    let best = null, bd = 1e9;
+    posters.forEach(p => { const b = p.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = p; } });
+    posters.forEach(p => p.classList.toggle('is-focus', p === best));
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(focus); };
+  rail.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  // start with the first poster focused (leading edge), not the centre one
+  posters[0] && posters[0].classList.add('is-focus');
+  const wrap = rail.parentElement;
+  const step = () => rail.clientWidth * 0.7;
+  wrap.querySelector('.mp-prev')?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  wrap.querySelector('.mp-next')?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
 }
 
 // ===================== RENDER PIPELINE =====================
@@ -162,39 +187,62 @@ function renderGames() {
   if (countBadgeEl) countBadgeEl.textContent = filtered.length;
 
   // 3. Render Cards to DOM
-  grid.innerHTML = filtered.map((g) => {
+  grid.innerHTML = filtered.map((g, idx) => {
     const type = g.type.split('/')[0].trim();
-    const playerString = g.players === '1' ? '👤 1 Player' : `👥 ${g.players} Players`;
-    const consoles = [
-      g.ps4 && '<span class="game-console-badge badge-ps4">PS4</span>',
-      g['ps5-55'] && '<span class="game-console-badge badge-ps555">PS5 55"</span>',
-      g['ps5-65'] && '<span class="game-console-badge badge-ps565">PS5 65"</span>',
-      g['ps5-pro'] && '<span class="game-console-badge badge-pspro">PS5 PRO</span>'
-    ].filter(Boolean).join('');
-
-    return `<div class="glass-card game-card" data-index="${GAMES.indexOf(g)}">
+    const pl = g.players === '1' ? '1 Player' : g.players === '2' ? '2 Players' : 'Multiplayer';
+    const fam = [g.ps4 && '<span class="game-console-badge badge-ps4">PS4</span>',
+                 (g['ps5-55'] || g['ps5-65']) && '<span class="game-console-badge badge-ps555">PS5</span>',
+                 g['ps5-pro'] && '<span class="game-console-badge badge-pspro">PRO</span>'].filter(Boolean).join('');
+    return `<div class="game-card" role="button" tabindex="0" data-index="${GAMES.indexOf(g)}">
       <div class="game-thumb">
-        <img class="game-thumb-bg" src="${webSrc(g.image,640)}" data-orig="${g.image || ''}" alt="${g.name}" loading="lazy" decoding="async" onerror="${imgFail}">
+        <img class="game-thumb-bg" src="${webSrc(g.image,480)}" srcset="${webSrc(g.image,480)} 480w, ${webSrc(g.image,640)} 640w" sizes="(max-width:599px) 48vw, 22vw" data-orig="${g.image || ''}" width="480" height="270" alt="" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="${imgFail}">
         <div class="game-thumb-fallback" style="display:none; background:${gameBgs[type]||gameBgs.Adventure}; width:100%; height:100%; align-items:center; justify-content:center; position:absolute; inset:0;">
           <div class="game-thumb-icon">${gameEmojis[type]||'🎮'}</div>
         </div>
       </div>
       <div class="game-info">
         <div class="game-title">${g.name}</div>
-        <div class="game-tags">
-          <span class="game-tag tag-type">${g.type}</span>
-          <span class="game-tag tag-players">${playerString}</span>
-        </div>
-        <div class="game-consoles">${consoles}</div>
+        <div class="game-meta">${type} · ${pl}</div>
+        <div class="game-consoles">${fam}</div>
       </div>
     </div>`;
   }).join('');
 
   document.querySelectorAll('.game-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const targetIndex = card.dataset.index;
-      openGameModal(GAMES[targetIndex]);
-    });
+    const go = () => openGameModal(GAMES[card.dataset.index]);
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  syncFilterUI(filtered.length);
+}
+
+// ===================== COMPACT FILTER UI (toggle, chips, clear all) =====================
+const FILTER_LABEL = { console: { ps4: 'PS4', 'ps5-55': 'PS5 55"', 'ps5-65': 'PS5 65"', 'ps5-pro': 'PS5 PRO' }, genre: {}, players: { '1': 'Solo', '2': '2 Players', multi: 'Multiplayer' } };
+function setFilter(key, val) {
+  activeFilters[key] = val;
+  document.querySelectorAll(`.filter-btn[data-filter="${key}"]`).forEach(b => b.classList.toggle('active', b.dataset.value === val));
+}
+function syncFilterUI(count) {
+  const chips = document.getElementById('activeChips');
+  if (!chips) return;
+  const active = Object.entries(activeFilters).filter(([, v]) => v !== 'all');
+  chips.innerHTML = active.map(([k, v]) => `<button type="button" class="chip" data-key="${k}" aria-label="Remove filter ${FILTER_LABEL[k][v] || v}"><span>${FILTER_LABEL[k][v] || v}</span><i aria-hidden="true">×</i></button>`).join('')
+    + (active.length > 1 ? '<button type="button" class="chip chip-clear" data-key="all">Clear all</button>' : '');
+  const fc = document.getElementById('filterCount');
+  if (fc) { fc.textContent = active.length; fc.hidden = !active.length; }
+  const show = document.getElementById('filterShow'); if (show && count != null) show.textContent = count;
+}
+function wireFilterUI() {
+  const toggle = document.getElementById('filterToggle'), panel = document.getElementById('filterPanel');
+  if (!toggle || !panel) return;
+  const setOpen = open => { panel.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  document.getElementById('filterDone')?.addEventListener('click', () => { setOpen(false); document.getElementById('gamesGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  document.getElementById('filterClear')?.addEventListener('click', () => { ['console', 'genre', 'players'].forEach(k => setFilter(k, 'all')); renderGames(); });
+  document.getElementById('activeChips')?.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    if (c.dataset.key === 'all') ['console', 'genre', 'players'].forEach(k => setFilter(k, 'all')); else setFilter(c.dataset.key, 'all');
+    renderGames();
   });
 }
 
@@ -310,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGames();
 
   // Category filters setup
+  wireFilterUI();
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;

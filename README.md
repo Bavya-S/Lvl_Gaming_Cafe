@@ -1,39 +1,41 @@
 # LVL Gaming Café — website
 
-Static, multi-page site (no build step, no framework). Mobile-first, dark cyberpunk / neon look.
+Static, multi-page site (no framework, no build step). Mobile-first. Blue + red identity on black.
 
 ## Run locally
-```
-python3 -m http.server 8000      # or: npx serve
-# open http://localhost:8000
-```
-Always serve over http (not file://) so fonts, modules and the games list load correctly.
+    python3 -m http.server 8000        # then open http://localhost:8000
+Serve over http (not file://). 
 
 ## Deploy
-Upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, cPanel).
-Paths are case-sensitive on Linux hosts — every path in this version has been checked.
-This package is already lean: the original full-resolution game artwork and the unused `jinx.glb` / `.HEIC`
-files are NOT included (the site only uses the optimised WebP files). Keep your originals in your own backup.
+Upload the folder to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, cPanel).
+Paths are case-sensitive on Linux hosts — all paths in this version have been verified.
+If you publish under a sub-path (e.g. username.github.io/repo/) everything still works: all links are relative.
+
+## The temporary promotion (GTA VI)  →  `js/promo.js`
+Only the `CONFIG` block at the top needs editing:
+| field | meaning |
+|---|---|
+| `enabled` | `true` / `false` master switch |
+| `start`, `end` | `"YYYY-MM-DD"` — shown from the start date to the END of the end date, then disappears automatically |
+| `availabilityConfirmed` | `false` = "coming soon" wording (default). Set `true` ONLY when the café really has the game + console → switches to "PLAY GTA 6 AT LVL GAMING CAFÉ" |
+| `badge`, `kicker`, `title`, `release`, `headline`, `sub`, `cta` | all wording is editable |
+| `image` | optional path to LICENSED artwork; leave `""` to use the built-in original artwork |
+Preview any date without waiting: `index.html?promo_date=2027-02-01`.
+To promote a different game, change the texts and dates — nothing GTA-specific is in the site code.
 
 ## Structure
-```
-index.html rooms.html games.html food.html about.html booking.html
-css/   style.css (global: nav, drawer, dock, buttons, footer, motion)
-       hero.css  (home hero poster)   home.css  games.css  rooms.css  food.css  about.css  booking.css
-js/    script.js (nav drawer, dock, loader, particles, reveals, page fade)
-       home.js   (hero parallax + motes, counters, tap-to-load videos)
-       games.js  (games list, filters, modal)   booking.js (WhatsApp booking)   rooms.js food.js about.js
-assets/
-  hero/   cut-out characters used by the home poster (Kratos, Eve, Atsu, Spider-Man)
-  img/    optimised logo sizes, icons, room photos (WebP)
-  fonts/  self-hosted Orbitron, Rajdhani, Share Tech Mono (woff2)
-  games/web/  optimised 640 / 1280 px WebP game art
-```
+    index.html rooms.html games.html food.html about.html booking.html
+    css/  style.css (tokens, nav, drawer, dock, buttons, footer)   hero.css   promo.css   home.css
+          games.css   food.css   booking.css   rooms.css   about.css
+    js/   script.js  (menu drawer, dock, anchors)      home.js  (hero parallax, videos)
+          games.js   (game list, filters, modal, home poster rail)   promo.js   booking.js
+    assets/  hero/ (cast cut-outs)  img/ (logo, icons, photos)  fonts/  games/web/ + games/poster/  tools/
 
-## Things you will edit most
-* **Game list** – `js/games.js` (`GAMES` array). Keep the original image path in the entry (e.g. `assets/games/My Game.jpg`); the site loads the
-  optimised copy at `assets/games/web/<lowercase-name-with-dashes>-640.webp` and `-1280.webp`
-  — create it from your original (any tool, WebP, ~640 px and ~1280 px wide).
-* **WhatsApp number** – `WA_NUMBER` at the top of `js/booking.js`, plus the `wa.me` / `tel:` links in the HTML.
-* **Hero characters** – `.hc-kratos / .hc-eve / .hc-atsu / .hc-spidey` in `css/hero.css`
-  (`--cx` horizontal position, `--h` size, `--b` vertical offset, `--z` layering).
+## Colours (css/style.css `:root`)
+`--blue` electric blue · `--midnight` panels · `--red` neon red · `--crimson` · `--bg-dark` black. The legacy names
+`--neon-blue` / `--neon-purple` still exist and point at blue / crimson, so every page follows the new palette.
+
+## Adding a game
+1. Add an entry to `GAMES` in `js/games.js` (keep `image: "assets/games/<Original Name>.jpg"`).
+2. Run `python3 tools/optimize_images.py "assets/games/<Original Name>.jpg"` on your original artwork
+   (add `--poster 0.5` if it should appear on the home page rail, then add its name to `HOME_TOP` / `HOME_POSTERS`).
