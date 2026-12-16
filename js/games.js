@@ -187,6 +187,24 @@ function renderGames() {
   if (countBadgeEl) countBadgeEl.textContent = filtered.length;
 
   // 3. Render Cards to DOM
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state-canvas">
+      <div class="empty-icon" aria-hidden="true">🎮</div>
+      <h3>No matching games found</h3>
+      <p>Try clearing a filter or searching another title, genre, or studio.</p>
+      <button type="button" class="btn-outline empty-reset-btn" id="emptyResetBtn">Reset All Filters</button>
+    </div>`;
+    document.getElementById('emptyResetBtn')?.addEventListener('click', () => {
+      searchQuery = '';
+      const si = document.getElementById('gameSearchInput');
+      if (si) si.value = '';
+      ['console', 'genre', 'players'].forEach(k => setFilter(k, 'all'));
+      renderGames();
+    });
+    syncFilterUI(0);
+    return;
+  }
+
   grid.innerHTML = filtered.map((g, idx) => {
     const type = g.type.split('/')[0].trim();
     const pl = g.players === '1' ? '1 Player' : g.players === '2' ? '2 Players' : 'Multiplayer';
@@ -217,7 +235,11 @@ function renderGames() {
 }
 
 // ===================== COMPACT FILTER UI (toggle, chips, clear all) =====================
-const FILTER_LABEL = { console: { ps4: 'PS4', 'ps5-55': 'PS5 55"', 'ps5-65': 'PS5 65"', 'ps5-pro': 'PS5 PRO' }, genre: {}, players: { '1': 'Solo', '2': '2 Players', multi: 'Multiplayer' } };
+const FILTER_LABEL = {
+  console: { ps4: 'PS4', 'ps5-55': 'PS5 55"', 'ps5-65': 'PS5 65"', 'ps5-pro': 'PS5 PRO' },
+  genre: { Adventure: 'Adventure', Roleplay: 'Roleplay', Racing: 'Racing', Sports: 'Sports', Fighting: 'Fighting' },
+  players: { '1': 'Solo', '2': '2 Players', multi: 'Multiplayer' }
+};
 function setFilter(key, val) {
   activeFilters[key] = val;
   document.querySelectorAll(`.filter-btn[data-filter="${key}"]`).forEach(b => b.classList.toggle('active', b.dataset.value === val));
@@ -263,11 +285,17 @@ window.openGameModal = function(game) {
 
   const listContainer = document.getElementById('modalConsoles');
   listContainer.innerHTML = [
-    game.ps4 && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 4</div>',
-    game['ps5-55'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 55" OLED</div>',
-    game['ps5-65'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 65" QD OLED</div>',
-    game['ps5-pro'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 Pro 65" QD OLED</div>'
+    game.ps4 && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 4 · 55" 4K TV</div>',
+    game['ps5-55'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 · 55" 4K Neo QLED</div>',
+    game['ps5-65'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 · 65" 4K QLED</div>',
+    game['ps5-pro'] && '<div class="modal-console-badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:8px 12px; border-radius:6px; color:#fff; margin-bottom:4px; font-size:0.85rem;">PlayStation 5 Pro · 65" 4K QLED</div>'
   ].filter(Boolean).join('');
+
+  const bookBtn = document.querySelector('#gameModal .modal-btn-primary');
+  if (bookBtn) {
+    const firstConsole = ['ps5-pro', 'ps5-65', 'ps5-55', 'ps4'].find(k => game[k]) || '';
+    bookBtn.href = `booking.html?game=${encodeURIComponent(game.name)}${firstConsole ? `&console=${encodeURIComponent(firstConsole)}` : ''}`;
+  }
 
   const badgesContainer = document.getElementById('modalBadges');
   const pTag = game.players === '1' ? '👤 1 Player' : `👥 ${game.players} Players`;
@@ -354,6 +382,16 @@ document.getElementById('gameModal')?.addEventListener('click', (e) => {
 
 // ===================== INITIALIZE EVENT LISTENERS =====================
 document.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const qConsole = urlParams.get('console');
+  const qGenre = urlParams.get('genre');
+  if (qConsole && ['ps4', 'ps5-55', 'ps5-65', 'ps5-pro'].includes(qConsole)) {
+    setFilter('console', qConsole);
+  }
+  if (qGenre && ['Adventure', 'Roleplay', 'Racing', 'Sports', 'Fighting'].includes(qGenre)) {
+    setFilter('genre', qGenre);
+  }
+
   renderHomeMostPlayed();
   renderGames();
 

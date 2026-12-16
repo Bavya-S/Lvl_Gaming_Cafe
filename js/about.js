@@ -1,38 +1,57 @@
-// About page — all interactivity handled by shared script.js
+// About page gallery controller
 document.addEventListener("DOMContentLoaded", function() {
   const gallery = document.getElementById("lvlAboutGallery");
+  if (!gallery) return;
   const slides = gallery.getElementsByClassName("gallery-item");
+  const counterEl = document.getElementById("aboutGalCounter");
+  const prevBtn = document.getElementById("aboutGalPrev");
+  const nextBtn = document.getElementById("aboutGalNext");
   let currentIndex = 0;
   let slideTimeout;
   let isUserInteracting = false;
   let interactionTimer;
 
+  function updateCounter() {
+    if (counterEl && slides.length) {
+      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+    }
+  }
+
   function initGallery() {
     if (slides.length === 0) return;
+    updateCounter();
     playSlide(0);
 
-    // Track when user manually swipes to update indices and handle loops gracefully
     gallery.addEventListener('scroll', () => {
-      if (isUserInteracting) {
-        const slideWidth = gallery.clientWidth;
-        const newIndex = Math.round(gallery.scrollLeft / slideWidth);
-        if (newIndex !== currentIndex && newIndex >= 0 && newIndex < slides.length) {
-          currentIndex = newIndex;
-          // Play current video if swiped manually into a video block
-          const currentSlide = slides[currentIndex];
-          if (currentSlide.getAttribute("data-type") === "video") {
-            const video = currentSlide.querySelector("video");
-            if (video && video.paused) {
-              video.play().catch(() => {});
-            }
+      const slideWidth = gallery.clientWidth;
+      if (!slideWidth) return;
+      const newIndex = Math.round(gallery.scrollLeft / slideWidth);
+      if (newIndex !== currentIndex && newIndex >= 0 && newIndex < slides.length) {
+        currentIndex = newIndex;
+        updateCounter();
+        const currentSlide = slides[currentIndex];
+        if (currentSlide.getAttribute("data-type") === "video") {
+          const video = currentSlide.querySelector("video");
+          if (video && video.paused) {
+            video.play().catch(() => {});
           }
         }
       }
-    });
+    }, { passive: true });
 
-    // Detect touch inputs to temporarily halt automation mechanics
-    gallery.addEventListener('touchstart', userInteractionTrigger, {passive: true});
+    gallery.addEventListener('touchstart', userInteractionTrigger, { passive: true });
     gallery.addEventListener('mousedown', userInteractionTrigger);
+
+    prevBtn?.addEventListener('click', () => {
+      userInteractionTrigger();
+      const target = (currentIndex - 1 + slides.length) % slides.length;
+      goToSlide(target);
+    });
+    nextBtn?.addEventListener('click', () => {
+      userInteractionTrigger();
+      const target = (currentIndex + 1) % slides.length;
+      goToSlide(target);
+    });
   }
 
   function userInteractionTrigger() {
@@ -40,17 +59,38 @@ document.addEventListener("DOMContentLoaded", function() {
     clearTimeout(slideTimeout);
     clearTimeout(interactionTimer);
 
-    // If user drops interaction, wait 6 seconds before turning auto loop back engine on
     interactionTimer = setTimeout(() => {
       isUserInteracting = false;
       playSlide(currentIndex);
     }, 6000);
   }
 
+  function goToSlide(index) {
+    currentIndex = index;
+    updateCounter();
+    gallery.scrollTo({
+      left: slides[index].offsetLeft,
+      behavior: 'smooth'
+    });
+    Array.from(slides).forEach(slide => {
+      const vid = slide.querySelector("video");
+      if (vid) {
+        vid.pause();
+        vid.currentTime = 0;
+      }
+    });
+    const currentSlide = slides[index];
+    if (currentSlide.getAttribute("data-type") === "video") {
+      const video = currentSlide.querySelector("video");
+      if (video) video.play().catch(() => {});
+    }
+  }
+
   function playSlide(index) {
     if (isUserInteracting) return;
     currentIndex = index;
-    
+    updateCounter();
+
     gallery.scrollTo({
       left: slides[index].offsetLeft,
       behavior: 'smooth'
@@ -61,7 +101,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const currentSlide = slides[index];
     const type = currentSlide.getAttribute("data-type");
 
-    // Manage engine tracks
     Array.from(slides).forEach(slide => {
       const vid = slide.querySelector("video");
       if (vid) {

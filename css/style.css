@@ -196,17 +196,32 @@ body.menu-open{overflow:hidden}
 .dock .dock-book span.dock-label{color:var(--red)}
 body.menu-open .dock,body.modal-open .dock,body.kb-open .dock{transform:translate3d(0,110%,0)}
 
-/* ===================== FLOATING BOOK BUTTON (desktop) ===================== */
+/* ===================== FLOATING BOOK & WHATSAPP BUTTONS ===================== */
 #floatBook{
-  position:fixed;bottom:28px;right:28px;z-index:900;
+  position:fixed;bottom:24px;right:24px;z-index:900;
   background:linear-gradient(135deg,var(--red),var(--crimson));
-  color:#fff;font-family:var(--font-display);font-size:0.6rem;font-weight:900;
-  letter-spacing:2px;padding:14px 24px;cursor:pointer;border:none;
+  color:#fff;font-family:var(--font-display);font-size:0.62rem;font-weight:900;
+  letter-spacing:2px;padding:13px 22px;cursor:pointer;border:none;min-height:44px;
   clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
-  transition:transform 0.3s,box-shadow 0.3s;
-  text-transform:uppercase;text-decoration:none;display:inline-block;
+  transition:transform 0.25s var(--ease-out),box-shadow 0.25s,opacity 0.25s;
+  text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;
 }
 #floatBook:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,45,77,.4)}
+body.has-hero:not(.past-hero) #floatBook{opacity:0;pointer-events:none;transform:translate3d(0,16px,0)}
+
+#waFloat{
+  position:fixed;bottom:24px;right:190px;z-index:900;
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;
+  background:rgba(10,16,32,0.92);border:1px solid rgba(34,197,94,0.45);border-radius:4px;
+  color:#e8f9ee;font-family:var(--font-display);font-size:0.6rem;font-weight:700;letter-spacing:1.4px;
+  text-decoration:none;text-transform:uppercase;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45);
+  transition:transform 0.2s var(--ease-out),right 0.25s var(--ease-out),border-color 0.2s,background-color 0.2s,opacity 0.25s;
+}
+body.has-hero:not(.past-hero) #waFloat{right:24px}
+#waFloat svg{width:18px;height:18px;fill:#22c55e;flex:none}
+#waFloat:hover{transform:translateY(-2px);border-color:#22c55e;background:rgba(12,24,42,0.98)}
+body.menu-open #waFloat,body.modal-open #waFloat,body.kb-open #waFloat{opacity:0;pointer-events:none;transform:translate3d(0,16px,0)}
 
 /* ===================== PAGE WRAPPER ===================== */
 .page-wrapper{
@@ -330,11 +345,13 @@ footer{
 
 /* ===================== ANIMATIONS ===================== */
 /* Scroll reveal: opacity + transform only (compositor-friendly). Content stays visible without JS. */
-/* .fade-in is kept as a no-op class: content renders immediately, nothing waits for a reveal */
-.stagger-1{transition-delay:0.1s}
-.stagger-2{transition-delay:0.2s}
-.stagger-3{transition-delay:0.3s}
-.stagger-4{transition-delay:0.4s}
+.reveal{transition:opacity .5s var(--ease-out),transform .55s var(--ease-out)}
+html.js-reveal-ready .reveal:not(.is-visible){opacity:0;transform:translate3d(0,16px,0)}
+html.js-reveal-ready .reveal.is-visible{opacity:1;transform:none}
+.stagger-1{transition-delay:0.08s}
+.stagger-2{transition-delay:0.16s}
+.stagger-3{transition-delay:0.24s}
+.stagger-4{transition-delay:0.32s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* images fade in as they decode */
@@ -353,6 +370,12 @@ html:not(.js) img[data-reveal]{opacity:1}
   :root{--nav-h:60px}
   nav#mainNav{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(3,7,18,.94)}
   .nav-links,.nav-cta,#floatBook{display:none}
+  #waFloat{
+    right:14px;bottom:calc(var(--dock-h) + var(--safe-bottom) + 12px);
+    padding:0 14px;min-height:44px;border-radius:22px;
+    background:rgba(5,9,20,0.94);border-color:rgba(34,197,94,0.55);
+  }
+  #waFloat span{font-size:.6rem;letter-spacing:1px}
   .hamburger{display:block}
   .dock{display:grid}
   body{padding-bottom:calc(var(--dock-h) + var(--safe-bottom))}

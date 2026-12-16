@@ -69,4 +69,55 @@
       box.replaceChildren(f);
     });
   });
+
+  /* ---------- reviews horizontal scroll buttons ---------- */
+  const revRail = document.getElementById('reviewsRail');
+  if (revRail) {
+    const step = () => Math.max(280, revRail.clientWidth * 0.72);
+    document.getElementById('reviewsPrev')?.addEventListener('click', () => revRail.scrollBy({ left: -step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
+    document.getElementById('reviewsNext')?.addEventListener('click', () => revRail.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
+  }
+
+  /* ---------- real LVL photo gallery lightbox ---------- */
+  const lb = document.getElementById('galleryLightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const galleryCards = [...document.querySelectorAll('.cafe-photo-card')];
+  if (lb && lbImg && galleryCards.length) {
+    let idx = 0, lastEl = null;
+    const show = (i) => {
+      idx = (i + galleryCards.length) % galleryCards.length;
+      const card = galleryCards[idx];
+      lbImg.src = card.dataset.full || card.querySelector('img')?.src || '';
+      lbImg.alt = card.dataset.alt || '';
+      if (lbCap) lbCap.textContent = card.dataset.caption || '';
+    };
+    const open = (i) => {
+      lastEl = document.activeElement;
+      show(i);
+      lb.classList.add('active');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      lb.querySelector('.lb-close')?.focus();
+    };
+    const close = () => {
+      lb.classList.remove('active');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      lastEl?.focus?.();
+    };
+    galleryCards.forEach((card, i) => {
+      card.addEventListener('click', () => open(i));
+    });
+    lb.querySelector('.lb-close')?.addEventListener('click', close);
+    lb.querySelector('.lb-prev')?.addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.lb-next')?.addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
 })();

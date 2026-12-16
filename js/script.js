@@ -80,4 +80,54 @@
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });
   });
+
+  /* ---------- 7. Persistent unobtrusive WhatsApp & Hero-aware Floating Book ---------- */
+  if (document.querySelector('.hero')) {
+    document.body.classList.add('has-hero');
+    let heroTick = false;
+    const updHeroScroll = () => {
+      document.body.classList.toggle('past-hero', window.scrollY > 320);
+      heroTick = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!heroTick) {
+        heroTick = true;
+        requestAnimationFrame(updHeroScroll);
+      }
+    }, { passive: true });
+    updHeroScroll();
+  }
+  if (!document.getElementById('waFloat')) {
+    const wa = document.createElement('a');
+    wa.id = 'waFloat';
+    wa.href = 'https://wa.me/919962270902?text=' + encodeURIComponent("Hello LVL Gaming Café! I'd like to book a gaming slot.");
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    wa.setAttribute('aria-label', 'Quick book on WhatsApp');
+    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.23h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.02.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.29.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg><span>WHATSAPP</span>';
+    document.body.appendChild(wa);
+  }
+
+  /* ---------- 8. Subtle scroll-triggered reveals (below-the-fold only) ---------- */
+  (function initScrollReveal() {
+    const els = [...document.querySelectorAll('.reveal')];
+    if (!els.length || reduceMotion.matches || !('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const vh = window.innerHeight || 800;
+    els.forEach(el => {
+      if (el.getBoundingClientRect().top <= vh * 0.94) el.classList.add('is-visible');
+    });
+    root.classList.add('js-reveal-ready');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    els.forEach(el => { if (!el.classList.contains('is-visible')) io.observe(el); });
+  })();
 })();

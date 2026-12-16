@@ -10,9 +10,27 @@
     else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
     return /^[6-9]\d{9}$/.test(d) ? d : null;
   }
+  const CONSOLE_MAP = {
+    'ps4': 'PS4 – 55" 4K TV',
+    'ps5-55': 'PS5 – 55" 4K Neo QLED',
+    'ps5-65': 'PS5 – 65" 4K QLED',
+    'ps5-pro': 'PS5 Pro – 65" 4K QLED'
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const preConsole = CONSOLE_MAP[params.get('console')] || params.get('console') || '';
+  const prePlayers = params.get('players') || '';
+  const preGame = params.get('game') || '';
+  const preInquiry = params.get('inquiry') || '';
+
   // Same message wording as before; every part is URL-encoded so & # + and emoji survive.
   window.buildBookingUrl = function (v) {
-    const msg = `Hello LVL Gaming Café! I'd like to book a slot.\n\nName: ${v.name || '(not provided)'}\nPhone: ${v.phone}\nConsole: ${v.console_ || 'Not specified'}\nPreferred Time: ${v.time || 'Flexible'}\n\nPlease confirm availability. Thank you!`;
+    const extraLines = [];
+    if (prePlayers) extraLines.push(`Players: ${prePlayers}`);
+    if (preGame) extraLines.push(`Game Interest: ${preGame}`);
+    if (preInquiry === 'tournament') extraLines.push('Inquiry Type: Group Session / Custom Tournament');
+    const extraBlock = extraLines.length ? '\n' + extraLines.join('\n') : '';
+    const msg = `Hello LVL Gaming Café! I'd like to book a slot.\n\nName: ${v.name || '(not provided)'}\nPhone: ${v.phone}\nConsole: ${v.console_ || 'Not specified'}\nPreferred Time: ${v.time || 'Flexible'}${extraBlock}\n\nPlease confirm availability. Thank you!`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -21,6 +39,17 @@
     const err = form.querySelector('.form-error');
     const ok = form.querySelector('.form-status');
     const phoneEl = f('phone');
+    const consoleEl = f('console');
+    const timeEl = f('time');
+
+    if (consoleEl && preConsole) {
+      const match = [...consoleEl.options].find(o => o.value === preConsole);
+      if (match) consoleEl.value = preConsole;
+    }
+    if (timeEl && preInquiry === 'tournament' && !timeEl.value) {
+      timeEl.placeholder = 'e.g., Saturday 6 PM · Group / Tournament';
+    }
+
     const fail = msg => { ok.hidden = true; err.textContent = msg; err.hidden = false; phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus(); };
     const clear = () => { err.hidden = true; phoneEl.removeAttribute('aria-invalid'); };
 

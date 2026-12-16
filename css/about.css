@@ -166,3 +166,34 @@
       height: 360px; /* Adjusted optimized height for mobile layout sizing */
     }
   }
+  .about-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .about-gal-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    background: rgba(10, 16, 32, 0.9);
+    border: 1px solid rgba(61, 139, 255, 0.35);
+    border-radius: 4px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .about-gal-btn:hover {
+    border-color: var(--red);
+    background: var(--red);
+  }
+  .about-gal-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--neon-blue);
+    letter-spacing: 2px;
+  }

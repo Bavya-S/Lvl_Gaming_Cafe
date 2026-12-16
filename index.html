@@ -20,7 +20,9 @@
 <link rel="preload" href="assets/fonts/rajdhani-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/aistudio/GTA_6_4d533570.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/hero/kratos.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/hero/spidey.webp" as="image" type="image/webp" fetchpriority="high">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');})(document);</script>
 <style>@font-face{font-family:'Orbitron';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/orbitron-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Orbitron';font-style:normal;font-weight:600;font-display:block;src:url(assets/fonts/orbitron-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Orbitron';font-style:normal;font-weight:700;font-display:block;src:url(assets/fonts/orbitron-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Orbitron';font-style:normal;font-weight:900;font-display:block;src:url(assets/fonts/orbitron-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Rajdhani';font-style:normal;font-weight:300;font-display:block;src:url(assets/fonts/rajdhani-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Rajdhani';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/rajdhani-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Rajdhani';font-style:normal;font-weight:500;font-display:block;src:url(assets/fonts/rajdhani-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Rajdhani';font-style:normal;font-weight:600;font-display:block;src:url(assets/fonts/rajdhani-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Rajdhani';font-style:normal;font-weight:700;font-display:block;src:url(assets/fonts/rajdhani-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/share-tech-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'LVL Rupee';font-weight:100 900;font-display:block;src:url(assets/fonts/rupee-600.woff2) format('woff2');unicode-range:U+20B9}</style>
 <link rel="stylesheet" href="css/style.css">
@@ -72,47 +74,96 @@
     <div class="hero-vignette"></div>
     <div class="hero-scanline"></div>
 
-    <!-- HERO – ART-DIRECTED CHARACTER POSTER (renders immediately; the entrance plays over live content) -->
-    <div class="hero-stage">
-      <div class="hero-atmos" aria-hidden="true">
-        <span class="hero-beam hero-beam-b" data-depth="0.25"></span>
-        <span class="hero-beam hero-beam-a" data-depth="0.2"></span>
-        <span class="hero-floor"></span>
-        <span class="hero-ring"></span>
-        <div class="hero-motes" id="heroMotes"></div>
-      </div>
-      <div class="hero-game-assembly" role="img" aria-label="Characters from games available at LVL: Kratos, Spider-Man, Eve and Atsu">
-      <div class="hero-game-card game-character-only game-card-5 hc-spidey" data-depth="0.9"><div class="hc-par"><img src="assets/hero/spidey.webp" fetchpriority="low" alt="" width="984" height="900" decoding="async"></div></div>
-      <div class="hero-game-card game-character-only game-card-1 hc-atsu" data-depth="0.7"><div class="hc-par"><img src="assets/hero/atsu.webp" fetchpriority="low" alt="" width="742" height="1074" decoding="async"></div></div>
-      <div class="hero-game-card game-character-only game-card-2 hc-eve" data-depth="0.55"><div class="hc-par"><img src="assets/hero/eve.webp" fetchpriority="low" alt="" width="468" height="950" decoding="async"></div></div>
-      <div class="hero-game-card game-character-only game-card-4 hc-kratos" data-depth="0.4"><div class="hc-par"><img src="assets/hero/kratos.webp" alt="" width="688" height="920" decoding="async" fetchpriority="high"></div></div>
-      </div>
-    </div>
+    <!-- Arena Background Atmosphere -->
+    <div class="hero-atmos" aria-hidden="true">
+      <span class="hero-aura hero-aura-blue" data-depth="0.18"></span>
+      <span class="hero-aura hero-aura-red" data-depth="0.22"></span>
+      <span class="hero-beam hero-beam-a" data-depth="0.16"></span>
+      <span class="hero-beam hero-beam-b" data-depth="0.2"></span>
+      <div class="hero-motes" id="heroMotes"></div>
     </div>
 
-    <div class="hero-copy">
-      <p class="hero-eyebrow">// CHENNAI'S PREMIUM CONSOLE LOUNGE</p>
-      <h1 class="hero-title" id="heroTitle">
-        <span class="ln"><span>LEVEL UP.</span></span>
-        <span class="ln"><span class="red">LOCK IN.</span></span>
-      </h1>
-      <p class="hero-sub">GAME BEYOND LIMITS.</p>
-      <div class="hero-ctas">
-        <a class="btn-primary" href="booking.html">⚡ BOOK SLOT</a>
-        <a class="btn-outline" href="games.html">VIEW GAME LIBRARY</a>
+    <!-- Concentric Cyber-Arena Floor Rings -->
+    <div class="hero-arena-rings" aria-hidden="true">
+      <span class="arena-floor-glow"></span>
+      <span class="arena-ring arena-ring-outer"></span>
+      <span class="arena-ring arena-ring-inner"></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-stage-mobile-wrap">
+        <!-- LEFT: GTA VI Lucia & Jason -->
+        <div class="hero-side hero-side-left">
+          <div class="hero-char hero-char-gta6" data-depth="0.38">
+            <div class="hc-par">
+              <img class="hero-gta6-img" src="/assets/aistudio/GTA_6_4d533570.webp" width="1199" height="1312" alt="Grand Theft Auto VI protagonists Lucia and Jason" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="hero-art-fallback" aria-hidden="true">GTA VI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Spider-Man (upper) + Kratos (foreground) -->
+        <div class="hero-side hero-side-right">
+          <div class="hero-char hero-char-spidey" data-depth="0.65">
+            <div class="hc-par">
+              <img class="hero-spidey-img" src="assets/hero/spidey.webp" width="984" height="900" alt="Spider-Man leaping" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <div class="hero-char hero-char-kratos" data-depth="0.34">
+            <div class="hc-par">
+              <img class="hero-kratos-img" src="assets/hero/kratos.webp" width="688" height="920" alt="Kratos from God of War" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Headline, CTAs & Pedestal Stats -->
+      <div class="hero-center">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">// CHENNAI'S PREMIUM CONSOLE LOUNGE //</p>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="ln"><span>LEVEL UP.</span></span>
+            <span class="ln"><span class="red">LOCK IN.</span></span>
+          </h1>
+          <p class="hero-sub">GAME BEYOND LIMITS.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary hero-btn-book" href="booking.html">⚡ BOOK SLOT</a>
+            <a class="btn-outline hero-btn-lib" href="games.html">VIEW GAME LIBRARY <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+
+        <div class="hero-pedestal" role="list" aria-label="LVL Gaming Café highlights">
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 9h12a3.8 3.8 0 0 1 3.7 4.7l-.8 3.5a2.2 2.2 0 0 1-3.7 1.1L15.4 16.5H8.6L6.8 18.3a2.2 2.2 0 0 1-3.7-1.1l-.8-3.5A3.8 3.8 0 0 1 6 9Z"/><path d="M8 11.5v3M6.5 13h3"/><circle cx="15.5" cy="12.3" r=".7" fill="currentColor"/><circle cx="17.5" cy="13.7" r=".7" fill="currentColor"/></svg>
+            </span>
+            <div class="hero-stat-num">4</div>
+            <div class="hero-stat-label">Consoles</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 20h8"/></svg>
+            </span>
+            <div class="hero-stat-num">55+</div>
+            <div class="hero-stat-label">Games</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-2.8 2.4-4.5 5.5-4.5s5.5 1.7 5.5 4.5M14.5 19c0-2 1.6-3.3 3.8-3.3 1.5 0 2.7.6 3.2 1.8"/></svg>
+            </span>
+            <div class="hero-stat-num">1-4+</div>
+            <div class="hero-stat-label">Players</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7.5 9.2v3.6M10.5 9.2v3.6M7.5 11h3M13.5 9.2h1.6a1.4 1.4 0 0 1 0 3.6h-1.6Z"/></svg>
+            </span>
+            <div class="hero-stat-num">120</div>
+            <div class="hero-stat-label">FPS Gameplay</div>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num" data-count="4">4</div><div class="hero-stat-label">Consoles</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" data-count="55" data-suffix="+">55+</div><div class="hero-stat-label">Games</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">1-4+</div><div class="hero-stat-label">Players</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" data-count="120">120</div><div class="hero-stat-label">FPS Gameplay</div></div>
-    </div>
-
-    <a class="scroll-indicator" href="#promo-anchor" aria-label="Scroll to explore">
-      <span class="scroll-dot"></span><span class="scroll-line"></span>
-    </a>
   </section>
 
   <span id="promo-anchor"></span>
@@ -164,14 +215,44 @@
     <a class="mp-all mp-all-block" href="games.html">EXPLORE FULL GAME LIBRARY <span aria-hidden="true">→</span></a>
   </section>
 
-  <!-- FOOD AT LVL — compact rows, real menu items and prices -->
-  <section class="home-food" id="food-preview" aria-labelledby="foodTitle">
+  <!-- FOOD AT LVL — combo packs + compact menu items -->
+  <section class="home-food reveal" id="food-preview" aria-labelledby="foodTitle">
     <div class="mp-head">
       <div>
-        <p class="section-label">// IN-HOUSE MENU</p>
-        <h2 class="section-title" id="foodTitle">FOOD AT LVL</h2>
+        <p class="section-label">// IN-HOUSE MENU &amp; COMBOS</p>
+        <h2 class="section-title" id="foodTitle">FOOD &amp; GAMING COMBOS</h2>
       </div>
       <a class="mp-all" href="food.html">FULL MENU <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-combos">
+      <article class="combo-promo-card reveal">
+        <div class="combo-promo-top">
+          <div>
+            <p class="combo-promo-kicker">VEG COMBO DEAL</p>
+            <h3 class="combo-promo-name">Squad Veggie Pack</h3>
+          </div>
+          <span class="combo-promo-price">₹249</span>
+        </div>
+        <p class="combo-promo-desc">Veg Nuggets (6 pcs) + Veg Fingers (4 pcs) + Large Peri Peri Fries + 2 Cold Beverages — served straight to your private room.</p>
+        <div class="combo-promo-foot">
+          <span class="combo-promo-meta">IDEAL FOR 2–4 PLAYERS</span>
+          <a class="combo-promo-link" href="food.html#group-combos">VIEW COMBOS →</a>
+        </div>
+      </article>
+      <article class="combo-promo-card combo-nonveg reveal stagger-1">
+        <div class="combo-promo-top">
+          <div>
+            <p class="combo-promo-kicker">NON-VEG COMBO DEAL</p>
+            <h3 class="combo-promo-name">Gamer Fuel Heavy Pack</h3>
+          </div>
+          <span class="combo-promo-price">₹299</span>
+        </div>
+        <p class="combo-promo-desc">Chicken Nuggets (6 pcs) + Chicken Popcorn (10 pcs) + Large Peri Peri Fries + 2 Cold Beverages — refuel without pausing your match.</p>
+        <div class="combo-promo-foot">
+          <span class="combo-promo-meta">PAIR WITH ANY CONSOLE ROOM</span>
+          <a class="combo-promo-link" href="booking.html">BOOK ROOM &amp; SNACKS →</a>
+        </div>
+      </article>
     </div>
     <div class="food-grid food-grid-home">
       <div class="food-card food-item veg">
@@ -194,7 +275,6 @@
           </div>
           <div class="food-card-right">
             <div class="food-card-img" style="background:linear-gradient(135deg,#1a0808,#2a0a0a)">🍿</div>
-          
           </div>
         </div>
       <div class="food-card food-item veg">
@@ -206,7 +286,6 @@
           </div>
           <div class="food-card-right">
             <div class="food-card-img" style="background:linear-gradient(135deg,#2a1a2a,#1a0a1a)">🥟</div>
-            
           </div>
         </div>
       <div class="food-card food-item nonveg">
@@ -218,85 +297,218 @@
           </div>
           <div class="food-card-right">
             <div class="food-card-img" style="background:linear-gradient(135deg,#2a0a0a,#3a1000)">🍟</div>
-            
           </div>
         </div>
     </div>
   </section>
 
-  <div class="features-band" id="features">
+  <div class="features-band reveal" id="features">
     <div class="features-strip"><div class="feature-item"><div class="feature-icon" aria-hidden="true">🎮</div><div class="feature-title">Private Gaming Rooms</div><div class="feature-desc">Fully sound-controlled private suites</div></div><div class="feature-item stagger-1"><div class="feature-icon" aria-hidden="true">📺</div><div class="feature-title">4K QLED Displays</div><div class="feature-desc">Up to 65" Neo QLED screens</div></div><div class="feature-item stagger-2"><div class="feature-icon" aria-hidden="true">⚡</div><div class="feature-title">120 FPS Gameplay</div><div class="feature-desc">Ultra-smooth next-gen performance</div></div><div class="feature-item stagger-3"><div class="feature-icon" aria-hidden="true">🍔</div><div class="feature-title">In-house Food</div><div class="feature-desc">Order food without leaving your seat</div></div></div>
   </div>
 
-  <div class="home-section why-lvl">
+  <div class="home-section why-lvl reveal">
     <p class="section-label">WHY LVL</p>
     <h2 class="section-title">THE ULTIMATE<br>GAMING EXPERIENCE</h2>
     <p class="section-sub">More than a café. It's where gaming meets comfort.</p>
     <div class="why-grid">
-      <div class="glass-card rgb-border why-card">
+      <div class="glass-card rgb-border why-card reveal">
         <div class="card-number">01</div>
         <h3>TOTAL PRIVACY</h3>
         <p>Each console is in its own room. No distractions, no noise — just you and the game.</p>
       </div>
-      <div class="glass-card rgb-border why-card stagger-1">
+      <div class="glass-card rgb-border why-card reveal stagger-1">
         <div class="card-number">02</div>
         <h3>PREMIUM HARDWARE</h3>
         <p>PS4 to PS5 Pro — all setups paired with 55" or 65" 4K screens for the best possible visual experience.</p>
       </div>
-      <div class="glass-card rgb-border why-card stagger-2">
+      <div class="glass-card rgb-border why-card reveal stagger-2">
         <div class="card-number">03</div>
-        <h3>50+ GAME LIBRARY</h3>
-        <p>From FIFA to God of War — a curated library spanning every genre from racing to roleplaying.</p>
+        <h3>55+ GAME LIBRARY</h3>
+        <p>From FC 26 to God of War — a curated library spanning sports, fighting, racing, and adventure.</p>
       </div>
-      <div class="glass-card rgb-border why-card stagger-3">
+      <div class="glass-card rgb-border why-card reveal stagger-3">
         <div class="card-number">04</div>
         <h3>FOOD + DRINKS</h3>
-        <p>Fries, momos, chicken bites, and cold drinks — fuel your gaming sessions without the interruption.</p>
+        <p>Fries, momos, chicken bites, and cold drinks — fuel your gaming sessions without interruption.</p>
       </div>
     </div>
   </div>
 
-  <!-- CONSOLE FLEET -->
-  <div class="home-section">
+  <!-- INTERACTIVE CONSOLE SHOWCASE & FLEET -->
+  <section class="home-section reveal" id="consoles" aria-labelledby="consolesTitle">
     <p class="section-label">// CONSOLE FLEET</p>
-    <h2 class="section-title">CHOOSE YOUR<br>BATTLESTATION</h2>
-    <p class="section-sub">Premium hardware paired with massive screens. Rates per hour.</p>
-    <div class="console-two-col-grid">
-      <div class="glass-card rgb-border why-card ">
-        <div class="console-head">
-          <h2>PLAYSTATION 4</h2>
-          <a href="rooms.html" class="view-details-link"><span>🎮 View Details</span></a>
+    <h2 class="section-title" id="consolesTitle">CHOOSE YOUR<br>BATTLESTATION</h2>
+    <p class="section-sub">Switch consoles and player count to compare private rooms, specs, and hourly rates.</p>
+
+    <div class="console-showcase" id="consoleShowcase">
+      <div class="sc-bar">
+        <div class="sc-tabs" role="tablist" aria-label="Select PlayStation console">
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-console-tab="ps4">PS4 · 55"</button>
+          <button type="button" class="sc-tab is-active" role="tab" aria-selected="true" data-console-tab="ps5-55">PS5 · 55"</button>
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-console-tab="ps5-65">PS5 · 65"</button>
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-console-tab="ps5-pro">PS5 PRO</button>
         </div>
-        <p class="console-spec">55" 4K TV</p>
-        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹120</span></div><div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹190</span></div><div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹260</span></div><div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹340</span></div>
+        <div class="sc-players" role="group" aria-label="Select number of players">
+          <span class="sc-players-lbl">PLAYERS:</span>
+          <button type="button" class="sc-pl-btn" data-player-count="1" aria-pressed="false">1P</button>
+          <button type="button" class="sc-pl-btn is-active" data-player-count="2" aria-pressed="true">2P</button>
+          <button type="button" class="sc-pl-btn" data-player-count="3" aria-pressed="false">3P</button>
+          <button type="button" class="sc-pl-btn" data-player-count="4" aria-pressed="false">4P</button>
+        </div>
       </div>
-      <div class="glass-card rgb-border why-card  stagger-1">
-        <div class="console-head">
-          <h2>PLAYSTATION 5 (55")</h2>
-          <a href="rooms.html" class="view-details-link"><span>🎮 View Details</span></a>
+
+      <div class="sc-body">
+        <div class="sc-media">
+          <span class="sc-tag" data-sc="tag">Most Popular</span>
+          <img src="assets/img/cafe-pic1.webp" alt="LVL Gaming Café PlayStation 5 55-inch Neo QLED room" data-sc="image" loading="lazy" decoding="async">
         </div>
-        <p class="console-spec">55" 4K NEO QLED TV</p>
-        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹140</span></div><div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹230</span></div><div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹320</span></div><div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹420</span></div>
-      </div>
-      <div class="glass-card rgb-border why-card  stagger-2">
-        <div class="console-head">
-          <h2>PLAYSTATION 5 (65")</h2>
-          <a href="rooms.html" class="view-details-link"><span>🎮 View Details</span></a>
+        <div class="sc-info">
+          <div class="sc-head-row">
+            <div>
+              <p class="sc-badge" data-sc="badge">PS5 · 55"</p>
+              <h3 class="sc-name" data-sc="name">PlayStation 5 (55")</h3>
+              <p class="sc-spec" data-sc="spec">55" 4K Neo QLED TV · Up to 120 FPS · 4K</p>
+            </div>
+            <div class="sc-rate-box">
+              <div class="sc-rate" data-sc="rate">₹220/hr</div>
+              <div class="sc-rate-sub" data-sc="rateLabel">2 Players · Private Room</div>
+            </div>
+          </div>
+          <p class="sc-desc" data-sc="desc">Crisp next-gen PlayStation 5 performance and ultra-responsive 120 FPS gameplay on a 55-inch 4K Neo QLED display.</p>
+          <div class="sc-tiers" data-sc="tiers">
+            <div class="sc-tier"><span>1 Player</span><strong>₹120/hr</strong></div>
+            <div class="sc-tier is-selected"><span>2 Players</span><strong>₹220/hr</strong></div>
+            <div class="sc-tier"><span>3 Players</span><strong>₹320/hr</strong></div>
+            <div class="sc-tier"><span>4 Players</span><strong>₹420/hr</strong></div>
+          </div>
+          <div class="sc-games-wrap">
+            <span class="sc-games-lbl">TOP TITLES:</span>
+            <div class="sc-games-wrap" data-sc="games"></div>
+          </div>
+          <div class="sc-actions">
+            <a class="btn-primary" href="booking.html?console=ps5-55&players=2" data-sc="book">⚡ BOOK THIS ROOM</a>
+            <a class="btn-outline" href="games.html?console=ps5-55" data-sc="gamesLink">FILTER CONSOLE GAMES</a>
+          </div>
         </div>
-        <p class="console-spec">65" 4K QLED TV</p>
-        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹160</span></div><div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹270</span></div><div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹380</span></div><div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹500</span></div>
-      </div>
-      <div class="glass-card rgb-border why-card  stagger-3">
-        <div class="console-head">
-          <h2>PLAYSTATION 5 PRO</h2>
-          <a href="rooms.html" class="view-details-link"><span>🎮 View Details</span></a>
-        </div>
-        <p class="console-spec">65" 4K QLED TV</p>
-        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹180</span></div><div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹310</span></div><div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹440</span></div><div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹580</span></div>
       </div>
     </div>
-    <p class="console-note">* Rs.50 per person per hour is charged for accompanying persons, except for parents accompanying their children.</p>
-  </div>
+
+    <div class="console-two-col-grid">
+      <div class="glass-card rgb-border why-card reveal">
+        <div class="console-head">
+          <h2>PLAYSTATION 4</h2>
+          <a href="rooms.html#ps4" class="view-details-link"><span>🎮 Room Details</span></a>
+        </div>
+        <p class="console-spec">55" 4K TV</p>
+        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹100/hr</span></div>
+        <div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹180/hr</span></div>
+        <div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹260/hr</span></div>
+        <div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹340/hr</span></div>
+      </div>
+      <div class="glass-card rgb-border why-card reveal stagger-1">
+        <div class="console-head">
+          <h2>PLAYSTATION 5 (55")</h2>
+          <a href="rooms.html#ps5-55" class="view-details-link"><span>🎮 Room Details</span></a>
+        </div>
+        <p class="console-spec">55" 4K NEO QLED TV</p>
+        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹120/hr</span></div>
+        <div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹220/hr</span></div>
+        <div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹320/hr</span></div>
+        <div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹420/hr</span></div>
+      </div>
+      <div class="glass-card rgb-border why-card reveal stagger-2">
+        <div class="console-head">
+          <h2>PLAYSTATION 5 (65")</h2>
+          <a href="rooms.html#ps5-65" class="view-details-link"><span>🎮 Room Details</span></a>
+        </div>
+        <p class="console-spec">65" 4K QLED TV</p>
+        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹140/hr</span></div>
+        <div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹260/hr</span></div>
+        <div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹380/hr</span></div>
+        <div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹500/hr</span></div>
+      </div>
+      <div class="glass-card rgb-border why-card reveal stagger-3">
+        <div class="console-head">
+          <h2>PLAYSTATION 5 PRO</h2>
+          <a href="rooms.html#ps5-pro" class="view-details-link"><span>🎮 Room Details</span></a>
+        </div>
+        <p class="console-spec">65" 4K QLED TV</p>
+        <div class="price-tier-row"><span>One Player</span><span class="price-amt">₹160/hr</span></div>
+        <div class="price-tier-row"><span>Two Players</span><span class="price-amt">₹300/hr</span></div>
+        <div class="price-tier-row"><span>Three Players</span><span class="price-amt">₹440/hr</span></div>
+        <div class="price-tier-row"><span>Four Players</span><span class="price-amt">₹580/hr</span></div>
+      </div>
+    </div>
+    <p class="console-note">* ₹50 per person per hour is charged for accompanying persons, except for parents accompanying their children. <a href="rooms.html#roomsRateCalculator" style="color:var(--neon-blue);text-decoration:none;border-bottom:1px solid rgba(61,139,255,.5)">Calculate your session rate →</a></p>
+  </section>
+
+  <!-- REAL LVL CAFÉ PHOTO GALLERY -->
+  <section class="home-section reveal" id="gallery" aria-labelledby="galleryTitle">
+    <div class="mp-head" style="padding:0">
+      <div>
+        <p class="section-label">// INSIDE THE LOUNGE</p>
+        <h2 class="section-title" id="galleryTitle">REAL LVL CAFÉ SPACES</h2>
+        <p class="section-sub">Actual private gaming rooms, 4K screens, and lounge lighting inside LVL Gaming Café, Madambakkam.</p>
+      </div>
+      <a class="mp-all" href="about.html#lvlAboutGallery">VIDEO TOUR <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="cafe-gallery-grid">
+      <button type="button" class="cafe-photo-card" data-full="assets/img/cafe-pic1.webp" data-alt="LVL Gaming Café main lounge and neon ambiance" data-caption="LVL Gaming Café — Private lounge ambiance &amp; neon setup">
+        <img src="assets/img/cafe-pic1.webp" alt="LVL Gaming Café main lounge and neon ambiance" loading="lazy" decoding="async">
+        <span class="cafe-photo-cap">Main Lounge &amp; Ambiance</span>
+      </button>
+      <button type="button" class="cafe-photo-card" data-full="assets/img/ps5-pro.webp" data-alt="PlayStation 5 Pro private suite with 65-inch 4K QLED display" data-caption="PlayStation 5 Pro Suite — 65&quot; 4K QLED Display">
+        <img src="assets/img/ps5-pro.webp" alt="PlayStation 5 Pro private suite with 65-inch 4K QLED display" loading="lazy" decoding="async">
+        <span class="cafe-photo-cap">PS5 Pro · 65" Suite</span>
+      </button>
+      <button type="button" class="cafe-photo-card" data-full="assets/img/ps-5-65.webp" data-alt="PlayStation 5 65-inch multiplayer private room" data-caption="PlayStation 5 (65&quot;) — Big-Screen Co-Op &amp; Squad Room">
+        <img src="assets/img/ps-5-65.webp" alt="PlayStation 5 65-inch multiplayer private room" loading="lazy" decoding="async">
+        <span class="cafe-photo-cap">PS5 65" Multiplayer</span>
+      </button>
+      <button type="button" class="cafe-photo-card" data-full="assets/img/ps-5-65-1.webp" data-alt="Comfortable sofa seating inside LVL Gaming Café room" data-caption="Sound-Controlled Seating — Built for Long Squad Sessions">
+        <img src="assets/img/ps-5-65-1.webp" alt="Comfortable sofa seating inside LVL Gaming Café room" loading="lazy" decoding="async">
+        <span class="cafe-photo-cap">Private Room Seating</span>
+      </button>
+      <button type="button" class="cafe-photo-card" data-full="assets/img/ps4.webp" data-alt="PlayStation 4 55-inch 4K TV private room setup" data-caption="PlayStation 4 (55&quot;) — Budget Private Console Setup">
+        <img src="assets/img/ps4.webp" alt="PlayStation 4 55-inch 4K TV private room setup" loading="lazy" decoding="async">
+        <span class="cafe-photo-cap">PS4 · 55" 4K Room</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- GROUP SESSIONS & CUSTOM TOURNAMENTS -->
+  <section class="home-section reveal" id="events" aria-labelledby="eventsTitle">
+    <p class="section-label">// SQUAD NIGHTS &amp; TOURNAMENTS</p>
+    <h2 class="section-title" id="eventsTitle">EVENTS &amp; PRIVATE<br>TOURNAMENTS</h2>
+    <p class="section-sub">Bring your squad for local 4-player matchups, birthday hangouts, or custom private brackets. Official tournament announcements are posted on Instagram &amp; YouTube.</p>
+
+    <div class="events-grid">
+      <article class="event-card reveal">
+        <p class="event-kicker">LOCAL MULTIPLAYER BRACKETS</p>
+        <h3 class="event-title">FC 26, Cricket 24 &amp; Fighting Nights</h3>
+        <p class="event-desc">Host your own friend-group knockouts across FC 26, FC 25, WWE 2K25, Mortal Kombat 1, and Rocket League with up to 4 players per room.</p>
+        <span class="event-meta">1–4 PLAYERS · ALL CONSOLES</span>
+      </article>
+      <article class="event-card reveal stagger-1">
+        <p class="event-kicker">PRIVATE GROUP BOOKINGS</p>
+        <h3 class="event-title">Squad Sessions &amp; Celebrations</h3>
+        <p class="event-desc">Reserve consecutive hours or multiple private PlayStation suites together with in-room food &amp; combo packs delivered straight to your couch.</p>
+        <span class="event-meta">CUSTOM HOURS · FOOD COMBOS AVAILABLE</span>
+      </article>
+      <article class="event-card reveal stagger-2">
+        <p class="event-kicker">COMMUNITY UPDATES</p>
+        <h3 class="event-title">Official Event Announcements</h3>
+        <p class="event-desc">Follow @lvl_gaming_cafe for upcoming community tournaments, new PS5 game drops, and lounge highlights straight from our Madambakkam rooms.</p>
+        <span class="event-meta">@LVL_GAMING_CAFE · INSTAGRAM &amp; YOUTUBE</span>
+      </article>
+    </div>
+
+    <div class="events-cta-row">
+      <a class="btn-primary" href="booking.html?inquiry=tournament">⚡ INQUIRE FOR GROUP / TOURNAMENT</a>
+      <a class="btn-outline" href="https://www.instagram.com/lvl_gaming_cafe/" target="_blank" rel="noopener noreferrer">FOLLOW @LVL_GAMING_CAFE</a>
+    </div>
+  </section>
 
   <!-- MEDIA (videos load only when tapped) -->
   <div class="home-section media-intel-section">
@@ -344,13 +556,20 @@
     </div>
 
     <!-- GOOGLE REVIEWS -->
-    <div class="reviews-block">
-      <div class="section-header-wrap">
-        <p class="section-label">// GOOGLE REVIEWS</p>
-        <h2 class="section-title">VERIFIED LOGS</h2>
-        <p class="section-sub">What the customers say about their experience.</p>
+    <div class="reviews-block reveal" id="reviews">
+      <div class="reviews-head">
+        <div>
+          <p class="section-label">// GOOGLE REVIEWS</p>
+          <h2 class="section-title">VERIFIED LOGS</h2>
+          <p class="section-sub">What customers say about their experience at LVL Gaming Café.</p>
+          <p class="reviews-summary">★★★★★ 5.0 Customer Reviews <a href="https://www.google.com/maps/search/LvL+Gaming+Cafe+Chennai" target="_blank" rel="noopener noreferrer">View on Google Maps →</a></p>
+        </div>
+        <div class="reviews-nav">
+          <button type="button" class="rev-arrow" id="reviewsPrev" aria-label="Scroll reviews left">‹</button>
+          <button type="button" class="rev-arrow" id="reviewsNext" aria-label="Scroll reviews right">›</button>
+        </div>
       </div>
-      <div class="scroll-container" tabindex="0" aria-label="Customer reviews">
+      <div class="scroll-container" id="reviewsRail" tabindex="0" aria-label="Customer reviews">
         <div class="glass-card rgb-border review-card">
           <div>
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -397,8 +616,26 @@
     </div>
   </div>
 
+  <!-- LOCATION & GOOGLE MAPS DIRECTIONS -->
+  <section class="home-location reveal" id="location" aria-labelledby="locationTitle">
+    <div class="loc-card">
+      <div class="loc-details">
+        <p class="section-label">// VISIT THE LOUNGE</p>
+        <h2 class="section-title" id="locationTitle">FIND LVL IN CHENNAI</h2>
+        <p class="loc-address">47, Padmavathy Nagar, Madambakkam, 73, 1st St, Selaiyur, Chennai, Tamil Nadu 600126</p>
+        <div class="loc-links">
+          <a class="btn-primary" href="https://www.google.com/maps/search/LvL+Gaming+Cafe+Chennai" target="_blank" rel="noopener noreferrer">📍 GET DIRECTIONS</a>
+          <a class="btn-outline" href="tel:+919962270902">📞 +91 99622 70902</a>
+        </div>
+      </div>
+      <div class="loc-map-frame">
+        <iframe src="https://maps.google.com/maps?q=LVL%20Gaming%20Cafe,%2047,%20Padmavathy%20Nagar,%20Madambakkam,%20Selaiyur,%20Chennai&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="240" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="LVL Gaming Café Location on Google Maps"></iframe>
+      </div>
+    </div>
+  </section>
+
   <!-- QUICK BOOKING -->
-  <section class="quick-book" id="book" aria-labelledby="qbTitle">
+  <section class="quick-book reveal" id="book" aria-labelledby="qbTitle">
     <div class="qb-copy">
       <p class="section-label">// READY TO GAME?</p>
       <h2 class="section-title" id="qbTitle">BOOK YOUR GAMING SESSION</h2>
@@ -513,7 +750,19 @@
 
 
 
+<!-- GALLERY PHOTO LIGHTBOX -->
+<div id="galleryLightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-label="LVL Gaming Café photo viewer" aria-hidden="true">
+  <div class="lb-box">
+    <button type="button" class="lb-close" aria-label="Close photo viewer">×</button>
+    <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button type="button" class="lb-next" aria-label="Next photo">›</button>
+    <p id="lbCap" class="lb-cap"></p>
+  </div>
+</div>
+
 <script src="js/script.js" defer></script>
+<script src="js/consoles.js" defer></script>
 <script src="js/home.js" defer></script>
 <script src="js/promo.js" defer></script>
 <script src="js/booking.js" defer></script>
