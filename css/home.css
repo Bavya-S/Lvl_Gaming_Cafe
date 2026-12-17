@@ -238,6 +238,8 @@
 .sc-game-link:hover{border-color:var(--neon-blue);background:rgba(61,139,255,.18);color:#fff}
 .sc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .sc-actions .btn-primary,.sc-actions .btn-outline{padding:12px 24px;min-height:46px;font-size:.68rem}
+.console-showcase.is-switching .sc-media img,.console-showcase.is-switching .sc-info{animation:scSwapIn .36s var(--ease-out) both}
+@keyframes scSwapIn{from{opacity:.35;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
 
 /* =========================================================
    REAL LVL CAFÉ PHOTO GALLERY + LIGHTBOX

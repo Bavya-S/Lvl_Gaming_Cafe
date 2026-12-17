@@ -72,7 +72,7 @@ python3 -m http.server 8000
 ├── public/assets/aistudio/   # High-res uploaded hero/promo/logo source imagery served at /assets/aistudio/...
 └── assets/
     ├── fonts/                # Self-hosted WOFF2 fonts (Orbitron, Rajdhani, Share Tech Mono, LVL Rupee ₹)
-    ├── hero/                 # Optimized hero character WebP cutouts (kratos.webp, spidey.webp, etc.)
+    ├── hero/                 # Optimized hero character WebP cutouts (GTA 6.webp, kratos.webp, spidey.webp, etc.)
     ├── img/                  # Brand logos (logo-72/144/288.webp), favicons, app icons, and real café room photos (.webp)
     └── games/
         ├── <Title>.jpg|png   # Original game cover fallbacks
@@ -86,21 +86,21 @@ python3 -m http.server 8000
 
 ### `index.html` — Home Landing Page
 1. **3-Zone Arena Hero (`css/hero.css`)**:
-   - **Left**: GTA VI character artwork (`/assets/aistudio/GTA_6_4d533570.webp`) with entrance animation and red/blue ambient aura.
-   - **Center**: Display headline (`LEVEL UP. LOCK IN.`), primary `BOOK SLOT` CTA, secondary `VIEW GAME LIBRARY` link, and 4-stat pedestal (`4 Consoles`, `55+ Games`, `1-4+ Players`, `120 FPS Gameplay`) seated above glowing cyber-arena floor rings.
-   - **Right**: Spider-Man (`assets/hero/spidey.webp`) + Kratos (`assets/hero/kratos.webp`) layered composition. On `<1024px`, characters interlock seamlessly above the headline without center gaps.
+   - **Left**: GTA VI character artwork (`assets/hero/GTA 6.webp`) with entrance animation and red/blue ambient aura.
+   - **Center**: Display headline (`LEVEL UP. LOCK IN.`), primary `BOOK SLOT` CTA with subtle sheen pulse, secondary `VIEW GAME LIBRARY` link, and animated 4-stat pedestal (`4 Consoles`, `55+ Games`, `1-4+ Players`, `120 FPS Gameplay`) seated above glowing cyber-arena floor rings.
+   - **Right**: Spider-Man (`assets/hero/spidey.webp`) + fiery Blades-of-Chaos Kratos (`assets/hero/kratos.webp`) layered composition. On `<1024px`, characters interlock seamlessly above the headline without center gaps.
 2. **Temporary Campaign Banner (`#promo`)**: Managed by `js/promo.js` featuring the GTA VI poster (`/assets/aistudio/GTA6_poster_090c2fad.webp`).
 3. **Most Played Games (`#most-played`)**: Netflix-style horizontal numbered `2:3` poster rail (`#1`–`#10`) powered by `initMostPlayedRail('homeMostPlayedGrid')`. Clicking or pressing Enter on any poster opens the full `#gameModal` trailer/details dialog.
-4. **Choose Your Battlefield (`#consoles`)**: Interactive console/player switcher (`#consoleShowcase`) plus 4 summary cards (`PS4`, `PS5 55"`, `PS5 65"`, `PS5 Pro`) and accompanying-person fee notice.
+4. **Choose Your Battlefield (`#consoles`)**: Interactive console/player switcher (`#consoleShowcase`) with smooth swap transitions plus 4 summary cards (`PS4`, `PS5 55"`, `PS5 65"`, `PS5 Pro`) and accompanying-person fee notice.
 5. **Real LVL Café Spaces (`#gallery`)**: 5-photo showcase of the actual Madambakkam rooms with an accessible keyboard/mouse photo lightbox (`#galleryLightbox`).
 6. **Food & Gaming Combos (`#food-preview`)**: Two featured combo deals (*Squad Veggie Pack ₹249*, *Gamer Fuel Heavy Pack ₹299*) plus snack preview cards linking to `food.html`.
 7. **Features & Why LVL (`#features`, `.why-lvl`)**: Highlight strip (`Private Gaming Rooms`, `4K QLED Displays`, `120 FPS Gameplay`, `In-house Food`) and 4-card breakdown.
 8. **Gameplay & Reels + Verified Reviews (`.media-intel-section`, `#reviews`)**: Click-to-load YouTube Shorts facades (`js/home.js` prevents loading ~1 MB iframes until tapped) and horizontal Google Reviews rail with prev/next buttons.
 9. **Location (`#location`) & Quick Booking (`#book`)**: Embedded Google Map + WhatsApp form powered by `js/booking.js`.
 
-### `rooms.html` — Consoles, Rate Calculator & Pricing
-- **Interactive Hourly Rate Calculator (`#roomsRateCalculator`)**: Users pick console (`PS4 · 55"`, `PS5 · 55"`, `PS5 · 65"`, `PS5 Pro`), active players (`1–4`), accompanying guest count (`₹50/hr` each), and an optional *Parent accompanying child (exempt)* checkbox. Dynamically computes total hourly rate and pre-fills the `BOOK THIS SETUP` link.
+### `rooms.html` — Consoles, Pricing & Rate Calculator
 - **Console Setup Cards (`#ps4`, `#ps5-55`, `#ps5-65`, `#ps5-pro`)**: Full specs, per-player hourly tables, popular titles (including **GTA 6** on `PS5 · 65"` and `PS5 Pro`), and filtered game library links.
+- **Interactive Hourly Rate Calculator (`#roomsRateCalculator`)**: Placed below the console list so players can compare rooms first and then pick console (`PS4 · 55"`, `PS5 · 55"`, `PS5 · 65"`, `PS5 Pro`), active players (`1–4`), accompanying guest count (`₹50/hr` each), and an optional *Parent accompanying child (exempt)* checkbox. Dynamically computes total hourly rate and pre-fills the `BOOK THIS SETUP` link.
 
 ### `games.html` — Top 10 & Full Game Library
 - **Shared Top 10 Netflix Poster Rail (`#gamesMostPlayedGrid`)**: Uses the exact same curated `HOME_TOP` order and large `2:3` poster styling as `index.html`.

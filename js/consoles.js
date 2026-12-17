@@ -145,7 +145,13 @@
       }
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => { activeId = t.dataset.consoleTab; render(); }));
+    const pulseSwap = () => {
+      root.classList.remove('is-switching');
+      void root.offsetWidth;
+      root.classList.add('is-switching');
+    };
+
+    tabs.forEach(t => t.addEventListener('click', () => { activeId = t.dataset.consoleTab; render(); pulseSwap(); }));
     playerBtns.forEach(b => b.addEventListener('click', () => { players = Number(b.dataset.playerCount) || 1; render(); }));
 
     // Also allow clicking any fleet overview card button to preview it or jump directly

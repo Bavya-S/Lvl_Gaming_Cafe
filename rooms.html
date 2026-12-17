@@ -89,58 +89,6 @@
     <p class="section-label">PRICING &amp; ROOMS</p>
     <h2 class="section-title" style="margin-bottom:24px">CONSOLE &amp; <span style="background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">PRICING</span></h2>
 
-    <!-- INTERACTIVE HOURLY RATE CALCULATOR -->
-    <section class="glass-card rate-calc reveal" id="roomsRateCalculator" aria-labelledby="calcTitle">
-      <div class="rate-calc-top">
-        <div>
-          <p class="section-label" style="margin-bottom:4px">// SESSION ESTIMATOR</p>
-          <h3 class="rate-calc-title" id="calcTitle">HOURLY RATE CALCULATOR</h3>
-        </div>
-        <div class="rate-calc-total-box">
-          <span class="rate-calc-total-lbl">ESTIMATED HOURLY RATE</span>
-          <strong class="rate-calc-total" id="calcTotalRate">₹230/hr</strong>
-        </div>
-      </div>
-
-      <div class="rate-calc-controls">
-        <div class="rate-calc-group">
-          <span class="rate-calc-lbl">1. CONSOLE ROOM</span>
-          <div class="rate-calc-btns" role="group" aria-label="Select console">
-            <button type="button" class="calc-pill" data-calc-console="ps4" aria-pressed="false">PS4 · 55"</button>
-            <button type="button" class="calc-pill is-active" data-calc-console="ps5-55" aria-pressed="true">PS5 · 55"</button>
-            <button type="button" class="calc-pill" data-calc-console="ps5-65" aria-pressed="false">PS5 · 65"</button>
-            <button type="button" class="calc-pill" data-calc-console="ps5-pro" aria-pressed="false">PS5 PRO</button>
-          </div>
-        </div>
-
-        <div class="rate-calc-group">
-          <span class="rate-calc-lbl">2. ACTIVE PLAYERS</span>
-          <div class="rate-calc-btns" role="group" aria-label="Select number of players">
-            <button type="button" class="calc-pill" data-calc-players="1" aria-pressed="false">1 Player</button>
-            <button type="button" class="calc-pill is-active" data-calc-players="2" aria-pressed="true">2 Players</button>
-            <button type="button" class="calc-pill" data-calc-players="3" aria-pressed="false">3 Players</button>
-            <button type="button" class="calc-pill" data-calc-players="4" aria-pressed="false">4 Players</button>
-          </div>
-        </div>
-
-        <div class="rate-calc-extras">
-          <label class="calc-extra-field" for="calcExtraGuests">
-            <span>Accompanying Guests (₹50/hr each)</span>
-            <input id="calcExtraGuests" type="number" min="0" max="6" value="0" inputmode="numeric">
-          </label>
-          <label class="calc-exempt-check" for="calcParentExempt">
-            <input id="calcParentExempt" type="checkbox">
-            <span>Parent accompanying child (exempt from extra charge)</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="rate-calc-foot">
-        <p class="rate-calc-breakdown" id="calcBreakdown">PlayStation 5 (55") (55" 4K Neo QLED TV) · 2 Players (₹230)</p>
-        <a class="btn-primary" id="calcBookLink" href="booking.html?console=ps5-55&amp;players=2">⚡ BOOK THIS SETUP</a>
-      </div>
-    </section>
-
     <div class="consoles-grid">
       <!-- PS4 CARD -->
       <div class="glass-card rgb-border console-card ps4-accent reveal" id="ps4">
@@ -305,8 +253,60 @@ Looking for an affordable way to unwind? Our entertainment lounge features a smo
 
     </div>
 
+    <!-- INTERACTIVE HOURLY RATE CALCULATOR -->
+    <section class="glass-card rate-calc reveal" id="roomsRateCalculator" aria-labelledby="calcTitle">
+      <div class="rate-calc-top">
+        <div>
+          <p class="section-label" style="margin-bottom:4px">// SESSION ESTIMATOR</p>
+          <h3 class="rate-calc-title" id="calcTitle">HOURLY RATE CALCULATOR</h3>
+        </div>
+        <div class="rate-calc-total-box">
+          <span class="rate-calc-total-lbl">ESTIMATED HOURLY RATE</span>
+          <strong class="rate-calc-total" id="calcTotalRate">₹230/hr</strong>
+        </div>
+      </div>
+
+      <div class="rate-calc-controls">
+        <div class="rate-calc-group">
+          <span class="rate-calc-lbl">1. CONSOLE ROOM</span>
+          <div class="rate-calc-btns" role="group" aria-label="Select console">
+            <button type="button" class="calc-pill" data-calc-console="ps4" aria-pressed="false">PS4 · 55"</button>
+            <button type="button" class="calc-pill is-active" data-calc-console="ps5-55" aria-pressed="true">PS5 · 55"</button>
+            <button type="button" class="calc-pill" data-calc-console="ps5-65" aria-pressed="false">PS5 · 65"</button>
+            <button type="button" class="calc-pill" data-calc-console="ps5-pro" aria-pressed="false">PS5 PRO</button>
+          </div>
+        </div>
+
+        <div class="rate-calc-group">
+          <span class="rate-calc-lbl">2. ACTIVE PLAYERS</span>
+          <div class="rate-calc-btns" role="group" aria-label="Select number of players">
+            <button type="button" class="calc-pill" data-calc-players="1" aria-pressed="false">1 Player</button>
+            <button type="button" class="calc-pill is-active" data-calc-players="2" aria-pressed="true">2 Players</button>
+            <button type="button" class="calc-pill" data-calc-players="3" aria-pressed="false">3 Players</button>
+            <button type="button" class="calc-pill" data-calc-players="4" aria-pressed="false">4 Players</button>
+          </div>
+        </div>
+
+        <div class="rate-calc-extras">
+          <label class="calc-extra-field" for="calcExtraGuests">
+            <span>Accompanying Guests (₹50/hr each)</span>
+            <input id="calcExtraGuests" type="number" min="0" max="6" value="0" inputmode="numeric">
+          </label>
+          <label class="calc-exempt-check" for="calcParentExempt">
+            <input id="calcParentExempt" type="checkbox">
+            <span>Parent accompanying child (exempt from extra charge)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="rate-calc-foot">
+        <p class="rate-calc-breakdown" id="calcBreakdown">PlayStation 5 (55") (55" 4K Neo QLED TV) · 2 Players (₹230)</p>
+        <a class="btn-primary" id="calcBookLink" href="booking.html?console=ps5-55&amp;players=2">⚡ BOOK THIS SETUP</a>
+      </div>
+    </section>
+
     <!-- IMPORTANT NOTES BOX -->
-    <div class="glass-card reveal" style="margin: 40px auto 0; max-width: 640px; padding: 20px; border-left: 4px solid var(--neon-blue, #00f0ff); background: rgba(255, 255, 255, 0.03); text-align: center;">
+    <div class="glass-card reveal" style="margin: 32px auto 0; max-width: 640px; padding: 20px; border-left: 4px solid var(--neon-blue, #00f0ff); background: rgba(255, 255, 255, 0.03); text-align: center;">
       <h4 role="heading" aria-level="3" style="font-family: 'Orbitron', sans-serif; letter-spacing: 2px; color: var(--neon-blue, #00f0ff); margin-bottom: 12px; font-size: 0.95rem;">⚠️ IMPORTANT NOTES</h4>
       <p style="margin: 6px 0; font-size: 0.95rem; color: #fff;">Rs. 50 per person per hour is charged for accompanying persons, except for parents accompanying their children.</p>
     </div>

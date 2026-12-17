@@ -343,7 +343,7 @@
 
 /* Interactive hourly rate calculator */
 .rate-calc{
-  max-width:950px;margin:0 auto 44px;padding:24px;border-radius:14px;
+  max-width:950px;margin:48px auto 0;padding:24px;border-radius:14px;
   border:1px solid rgba(61,139,255,.26);
   background:linear-gradient(135deg,rgba(14,22,44,.9),rgba(8,13,26,.94));
 }

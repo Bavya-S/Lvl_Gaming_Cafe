@@ -6,6 +6,31 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.hero');
 
+  /* ---------- hero stat counter animation ---------- */
+  (function animateHeroStats() {
+    const nums = [...document.querySelectorAll('.hero-stat-num')];
+    if (!nums.length || reduce.matches) return;
+    const dur = 850;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const specs = nums.map(el => {
+      const raw = el.textContent.trim();
+      const m = raw.match(/^(.*?)(\d+)(\+?)$/);
+      return m ? { el, prefix: m[1], target: parseInt(m[2], 10), suffix: m[3], raw } : null;
+    }).filter(Boolean);
+    const start = performance.now() + 260;
+    function tick(now) {
+      if (now < start) { requestAnimationFrame(tick); return; }
+      const p = Math.min(1, (now - start) / dur);
+      const v = easeOut(p);
+      for (const s of specs) {
+        const cur = p < 1 ? Math.max(s.prefix ? 1 : 0, Math.round(s.target * v)) : s.target;
+        s.el.textContent = `${s.prefix}${cur}${s.suffix}`;
+      }
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
   /* ---------- hero atmosphere: rising motes (pure CSS animation, no rAF loop) ---------- */
   const motes = document.getElementById('heroMotes');
   if (motes && !reduce.matches) {
