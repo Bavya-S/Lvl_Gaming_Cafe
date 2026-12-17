@@ -19,20 +19,21 @@ const CONFIG = {
   start: '2026-11-01',
   end: '2027-01-31',
   availabilityConfirmed: false,
-  image: '',
+  image: '/assets/aistudio/GTA6_poster_090c2fad.webp',
+  imageAlt: 'Grand Theft Auto VI promo poster featuring Lucia and Jason',
   badge: 'LIMITED CAMPAIGN',
   kicker: 'MOST ANTICIPATED GAME',
   title: ['GRAND THEFT AUTO', 'VI'],
-  release: 'OUT 19 NOV 2026 · PS5',
+  release: 'COMING 19 NOV 2026 · PS5',
   headline: {
     confirmed: 'PLAY GTA 6 AT LVL GAMING CAFÉ',
-    unconfirmed: 'GTA VI IS ALMOST HERE'
+    unconfirmed: 'GTA VI IS COMING TO PS5'
   },
   sub: {
-    confirmed: 'Lock in a console and be among the first to play.',
-    unconfirmed: 'Ask us about GTA VI sessions. We will announce availability here and on Instagram.'
+    confirmed: 'Lock in your private PS5 suite at LVL Gaming Café and be among the first to play.',
+    unconfirmed: 'Get ready for Leonida on our 4K QLED PS5 & PS5 Pro setups. Follow us on Instagram for launch updates.'
   },
-  cta: { label: 'BOOK A SLOT', href: 'booking.html' }
+  cta: { label: 'BOOK A SLOT', href: 'booking.html?game=GTA%20VI' }
 };
 
 (function () {
@@ -56,7 +57,10 @@ const CONFIG = {
   if (cta) { cta.textContent = '⚡ ' + c.cta.label; cta.href = c.cta.href; }
   if (c.image) {
     const img = el.querySelector('.promo-img');
-    img.src = c.image; img.hidden = false; el.classList.add('has-image');
+    img.src = c.image;
+    img.alt = c.imageAlt || '';
+    img.hidden = false;
+    el.classList.add('has-image');
   }
   el.dataset.campaign = c.id;
   el.hidden = false;

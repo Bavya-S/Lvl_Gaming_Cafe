@@ -45,16 +45,6 @@
   0%,100%{filter:drop-shadow(0 0 40px var(--neon-blue)) drop-shadow(0 0 80px var(--neon-purple))}
   50%{filter:drop-shadow(0 0 60px var(--neon-blue)) drop-shadow(0 0 120px var(--neon-purple)) brightness(1.2)}
 }
-.about-visual-ring{
-  position:absolute;width:110%;height:110%;
-  border:1px solid rgba(61,139,255,0.15);border-radius:50%;
-  animation:ringRotate 10s linear infinite;
-}
-.about-visual-ring2{
-  position:absolute;width:130%;height:130%;
-  border:1px solid rgba(220,38,62,0.1);border-radius:50%;
-  animation:ringRotate 15s linear infinite reverse;
-}
 @keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 /* Map & contact */

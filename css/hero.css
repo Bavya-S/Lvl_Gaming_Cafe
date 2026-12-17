@@ -270,65 +270,82 @@
     justify-content: flex-start;
   }
   .hero-arena-rings {
-    top: calc(clamp(220px, 34svh, 340px) - 86px);
+    top: calc(clamp(236px, 35svh, 350px) - 82px);
     bottom: auto;
     height: 82px;
-    width: 116vw;
+    width: 112vw;
   }
-  .arena-ring-outer { height: 64px; bottom: 0; }
-  .arena-ring-inner { height: 50px; bottom: 8px; }
+  .arena-ring-outer { height: 62px; bottom: 0; }
+  .arena-ring-inner { height: 48px; bottom: 7px; }
   .hero-center {
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .hero-stage-mobile-wrap {
     position: relative;
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
-    width: min(100%, 540px);
-    height: clamp(220px, 34svh, 340px);
-    padding: 6px 10px 0;
+    justify-content: center;
+    width: min(100%, 440px);
+    height: clamp(236px, 35svh, 350px);
+    padding: 4px 2px 0;
     z-index: 2;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-            mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
   }
   .hero-side-left {
-    width: 52%;
+    width: 56%;
     height: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-  }
-  .hero-char-gta6 {
-    width: 100%;
-    height: 98%;
-    animation: charEnterLeft 0.85s var(--ease-out) both;
-  }
-  .hero-side-right {
-    width: 50%;
-    height: 100%;
-    margin-left: -6%;
-    position: relative;
+    margin-right: -13%;
+    z-index: 2;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
   }
+  .hero-char-gta6 {
+    width: 100%;
+    height: 98%;
+    justify-content: flex-end;
+    animation: charEnterLeft 0.85s var(--ease-out) both;
+  }
+  .hero-char-gta6 .hc-par {
+    justify-content: flex-end;
+  }
+  .hero-char-gta6 img {
+    object-position: right bottom;
+  }
+  .hero-side-right {
+    width: 57%;
+    height: 100%;
+    margin-left: 0;
+    z-index: 3;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
   .hero-char-spidey {
     position: absolute;
-    top: 2%;
-    right: -4%;
-    width: 68%;
-    height: 54%;
+    top: -1%;
+    right: -2%;
+    width: 72%;
+    height: 55%;
     z-index: 1;
     animation: charEnterTopRight 0.9s var(--ease-out) 0.14s both;
   }
   .hero-char-kratos {
     position: relative;
-    width: 82%;
-    height: 88%;
+    width: 84%;
+    height: 89%;
     z-index: 2;
-    margin-right: 6%;
+    margin-left: -2%;
+    justify-content: flex-start;
     animation: charEnterRight 0.85s var(--ease-out) 0.08s both;
+  }
+  .hero-char-kratos .hc-par {
+    justify-content: flex-start;
+  }
+  .hero-char-kratos img {
+    object-position: left bottom;
   }
 }
 
@@ -538,10 +555,10 @@
 /* ---------- Short Phones ---------- */
 @media (max-height: 740px) and (max-width: 1023px) {
   .hero-stage-mobile-wrap {
-    height: clamp(195px, 31svh, 270px);
+    height: clamp(205px, 32svh, 280px);
   }
   .hero-arena-rings {
-    top: calc(clamp(195px, 31svh, 270px) - 76px);
+    top: calc(clamp(205px, 32svh, 280px) - 74px);
     height: 74px;
   }
   .hero-center { margin-top: 8px; }
@@ -555,11 +572,11 @@
 /* ---------- Tablets Portrait ---------- */
 @media (min-width: 700px) and (max-width: 1023px) {
   .hero-stage-mobile-wrap {
-    width: min(92vw, 680px);
+    width: min(86vw, 560px);
     height: clamp(290px, 39svh, 400px);
   }
   .hero-arena-rings {
-    top: calc(clamp(290px, 39svh, 400px) - 86px);
+    top: calc(clamp(290px, 39svh, 400px) - 84px);
     height: 84px;
   }
   .hero-ctas {

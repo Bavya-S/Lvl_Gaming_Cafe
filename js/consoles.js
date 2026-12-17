@@ -20,7 +20,7 @@
       desc: 'Smooth, distraction-free PlayStation 4 gaming paired with a 55-inch 4K TV inside a private sound-controlled room.',
       image: 'assets/img/ps4.webp',
       imageAlt: 'LVL Gaming Café PlayStation 4 private room setup',
-      rates: { 1: 100, 2: 180, 3: 260, 4: 340 },
+      rates: { 1: 120, 2: 190, 3: 260, 4: 340 },
       popular: ['WWE 2K25', 'FC 25', 'Cricket 24', 'Mortal Kombat 11', 'A Way Out', 'Resident Evil Village']
     },
     {
@@ -37,7 +37,7 @@
       desc: 'Crisp next-gen PlayStation 5 performance and ultra-responsive 120 FPS gameplay on a 55-inch 4K Neo QLED display.',
       image: 'assets/img/cafe-pic1.webp',
       imageAlt: 'LVL Gaming Café PlayStation 5 55-inch Neo QLED room',
-      rates: { 1: 120, 2: 220, 3: 320, 4: 420 },
+      rates: { 1: 140, 2: 230, 3: 320, 4: 420 },
       popular: ['GTA 5', 'FC 25', 'Spider-Man Miles Morales', 'Rocket League', 'It Takes Two', 'Fortnite']
     },
     {
@@ -54,8 +54,8 @@
       desc: 'Built for couch co-op and squad nights — a powerful PlayStation 5 paired with a massive 65-inch 4K QLED display.',
       image: 'assets/img/ps-5-65.webp',
       imageAlt: 'LVL Gaming Café PlayStation 5 65-inch QLED private room',
-      rates: { 1: 140, 2: 260, 3: 380, 4: 500 },
-      popular: ['FC 26', 'WWE 2K25', 'God of War Ragnarök', 'Ghost of Tsushima', 'RDR 2', 'The Last of Us Part 1']
+      rates: { 1: 160, 2: 270, 3: 380, 4: 500 },
+      popular: ['GTA 6', 'FC 26', 'WWE 2K25', 'God of War Ragnarök', 'Ghost of Tsushima', 'RDR 2']
     },
     {
       id: 'ps5-pro',
@@ -71,8 +71,8 @@
       desc: 'Flagship PlayStation 5 Pro power, advanced ray tracing, and peak frame rates on a 65-inch 4K QLED screen.',
       image: 'assets/img/ps5-pro.webp',
       imageAlt: 'LVL Gaming Café PlayStation 5 Pro 65-inch private room',
-      rates: { 1: 160, 2: 300, 3: 440, 4: 580 },
-      popular: ["Marvel's Spider-Man 2", 'Mortal Kombat 1', 'GTA 5', 'Stellar Blade', 'Ghost of Yōtei', 'FC 26']
+      rates: { 1: 180, 2: 310, 3: 440, 4: 580 },
+      popular: ['GTA 6', "Marvel's Spider-Man 2", 'Mortal Kombat 1', 'GTA 5', 'Stellar Blade', 'Ghost of Yōtei']
     }
   ];
 
