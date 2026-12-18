@@ -18,13 +18,18 @@
 }
 @media(hover:hover){
   .food-card:hover{background:rgba(61,139,255,.04);transform:translate3d(4px,0,0)}
-  .food-card:hover .food-card-img{transform:scale(1.05)}
+  .food-card:hover .food-card-img img{transform:scale(1.06)}
 }
 .food-card::before,.food-card::after{display:none}
 .food-card-right{order:-1;flex:0 0 auto}
 .food-card-img{
-  width:84px;height:84px;display:grid;place-items:center;font-size:2.5rem;line-height:1;
-  border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .24s var(--ease-out);
+  width:84px;height:84px;overflow:hidden;position:relative;
+  background:#0a1226;border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(140,165,220,.16),0 6px 16px rgba(0,0,0,.35);
+}
+.food-card-img img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .24s var(--ease-out);
 }
 .food-card-left{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;align-content:center}
 .diet-indicator{
@@ -61,7 +66,8 @@
 /* beverages */
 .bev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .bev-card{display:flex!important;flex-direction:row!important;align-items:center;padding:12px;gap:12px;border-bottom:0}
-.bev-icon{font-size:1.7rem}
+.bev-icon{width:30px;height:30px;flex:none;display:grid;place-items:center}
+.bev-icon svg{width:100%;height:100%;display:block}
 .bev-info{display:flex;flex-direction:column;min-width:0}
 .bev-name{font-family:var(--font-body);font-size:1rem;font-weight:700;line-height:1.2}
 .bev-price{font-family:var(--font-body);font-size:1rem;font-weight:700;color:#cfe0ff}
@@ -69,7 +75,7 @@
 @media(min-width:768px){
   .food-section{padding:10px 2rem 96px}
   .food-grid{grid-template-columns:1fr 1fr;column-gap:36px}
-  .food-card-img{width:96px;height:96px;font-size:2.8rem}
+  .food-card-img{width:96px;height:96px}
 }
 .food-grid-home{grid-template-columns:1fr}
 @media(min-width:768px){.food-grid-home{grid-template-columns:1fr 1fr}}

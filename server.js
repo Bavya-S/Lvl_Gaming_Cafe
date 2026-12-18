@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,23 +7,38 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
+app.use(compression());
+app.use((_, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
+
 const portArgIdx = process.argv.findIndex(a => a === '--port' || a.startsWith('--port='));
 const cliPort = portArgIdx === -1
   ? NaN
   : Number(process.argv[portArgIdx].includes('=') ? process.argv[portArgIdx].split('=')[1] : process.argv[portArgIdx + 1]);
 const PORT = cliPort || Number(process.env.PORT) || 3000;
 
-app.use(
-  express.static(path.join(__dirname, 'public'), {
-    extensions: ['html'],
-  })
-);
+const setAssetCacheHeaders = (res, filePath) => {
+  const rel = path.relative(__dirname, filePath).replace(/\\/g, '/');
+  if (rel.endsWith('.html')) {
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  } else if (rel.startsWith('assets/') || rel.startsWith('public/assets/')) {
+    res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+  } else if (rel.startsWith('css/') || rel.startsWith('js/')) {
+    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+  }
+};
 
-app.use(
-  express.static(__dirname, {
-    extensions: ['html'],
-  })
-);
+const staticOpts = {
+  extensions: ['html'],
+  etag: true,
+  setHeaders: setAssetCacheHeaders,
+};
+
+app.use(express.static(path.join(__dirname, 'public'), staticOpts));
+app.use(express.static(__dirname, staticOpts));
 
 const server = app.listen(PORT, () => {
   console.log(`LVL Gaming Café server running at http://localhost:${PORT}`);
