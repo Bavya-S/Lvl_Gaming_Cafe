@@ -55,7 +55,7 @@
       image: 'assets/img/ps-5-65.webp',
       imageAlt: 'LVL Gaming Café PlayStation 5 65-inch QLED private room',
       rates: { 1: 160, 2: 270, 3: 380, 4: 500 },
-      popular: ['GTA 6', 'FC 26', 'WWE 2K25', 'God of War Ragnarök', 'Ghost of Tsushima', 'RDR 2']
+      popular: ['GTA 6 Ultimate Edition', 'WWE 2K26', 'Call of Duty: MW3', 'Cricket 26', 'God of War Ragnarök', 'Ghost of Tsushima']
     },
     {
       id: 'ps5-pro',
@@ -72,7 +72,7 @@
       image: 'assets/img/ps5-pro.webp',
       imageAlt: 'LVL Gaming Café PlayStation 5 Pro 65-inch private room',
       rates: { 1: 180, 2: 310, 3: 440, 4: 580 },
-      popular: ['GTA 6', "Marvel's Spider-Man 2", 'Mortal Kombat 1', 'GTA 5', 'Stellar Blade', 'Ghost of Yōtei']
+      popular: ['GTA 6 Ultimate Edition', 'Gran Turismo 7', 'Tekken 8', 'Astro Bot', 'F1 25', 'WWE 2K25']
     }
   ];
 

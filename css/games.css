@@ -372,8 +372,106 @@ body.games-page .game-thumb-fallback {
   inset: 0;
 }
 
-body.games-page .game-thumb-fallback.is-visible {
+body.games-page .game-thumb-fallback.is-visible,
+.modal-hero-banner .game-thumb-fallback.is-visible {
   display: flex;
+}
+
+.modal-hero-banner .game-thumb-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.game-thumb-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(61, 139, 255, 0.22);
+}
+
+.gta-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(61, 139, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 139, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 90%);
+}
+
+.gta-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gta-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #8db6ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gta-year {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  color: #cfe0ff;
+}
+
+.gta-name {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.76rem, 1.4vw, 0.95rem);
+  line-height: 1.15;
+  letter-spacing: 0.6px;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gta-dev {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 1px;
+  color: #9ec1ff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-thumb-art-modal {
+  padding: 28px 32px;
+}
+
+.game-thumb-art-modal .gta-name {
+  font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+}
+
+.game-thumb-art-modal .gta-dev {
+  font-size: 0.85rem;
 }
 
 .game-thumb-icon {

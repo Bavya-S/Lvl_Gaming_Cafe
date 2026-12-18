@@ -45,7 +45,7 @@ python3 -m http.server 8000
 ├── metadata.json             # App name & description metadata
 ├── index.html                # Home landing page
 ├── rooms.html                # Console setups, hourly rate calculator, and room pricing tables
-├── games.html                # Top 10 poster rail + searchable/filterable 56-title game catalog
+├── games.html                # Top 10 poster rail + searchable/filterable 65+ game catalog
 ├── food.html                 # In-house veg, non-veg, combo packs, and beverage menu
 ├── about.html                # About LVL, highlights, photo/video gallery, contact & map
 ├── booking.html              # WhatsApp slot request form + phone/maps details
@@ -62,9 +62,9 @@ python3 -m http.server 8000
 ├── js/
 │   ├── script.js             # Shared nav/drawer focus trap, keyboard dock hiding, scroll reveals, WhatsApp float, smooth anchors
 │   ├── consoles.js           # Single source of truth for LVL_CONSOLES, Home Console Showcase, and Rooms Rate Calculator
-│   ├── games.js              # 56-game catalog, shared initMostPlayedRail() Top 10 Netflix rail, filter/search/sort engine & Game Modal
+│   ├── games.js              # 65+ game catalog, shared initMostPlayedRail() Top 10 rail, filter/search/sort engine & Game Modal
 │   ├── home.js               # Hero ambient motes, pointer/scroll/tilt parallax, YouTube click-to-load facades, review arrows & gallery lightbox
-│   ├── promo.js              # Configurable temporary campaign banner controller (GTA VI)
+│   ├── promo.js              # Configurable multi-campaign banner controller (GTA VI Ultimate Edition & Driving Simulation Coming Soon)
 │   ├── food.js               # Mutual-exclusive Veg / Non-Veg menu toggles
 │   ├── about.js              # Swipe + autoplay gallery slider with video playback handling
 │   ├── booking.js            # Indian mobile validation, URL query prefill (?console, ?players, ?game), WhatsApp deep-link builder
@@ -87,9 +87,9 @@ python3 -m http.server 8000
 ### `index.html` — Home Landing Page
 1. **3-Zone Arena Hero (`css/hero.css`)**:
    - **Left**: GTA VI character artwork (`assets/hero/GTA 6.webp`) with entrance animation and red/blue ambient aura.
-   - **Center**: Display headline (`LEVEL UP. LOCK IN.`), primary `BOOK SLOT` CTA with subtle sheen pulse, secondary `VIEW GAME LIBRARY` link, and animated 4-stat pedestal (`4 Consoles`, `55+ Games`, `1-4+ Players`, `120 FPS Gameplay`) seated above glowing cyber-arena floor rings.
+   - **Center**: Display headline (`LEVEL UP. LOCK IN.`), primary `BOOK SLOT` CTA with subtle sheen pulse, secondary `VIEW GAME LIBRARY` link, and animated 4-stat pedestal (`4 Consoles`, `65+ Games`, `1-4+ Players`, `120 FPS Gameplay`) seated above glowing cyber-arena floor rings.
    - **Right**: Spider-Man (`assets/hero/spidey.webp`) + fiery Blades-of-Chaos Kratos (`assets/hero/kratos.webp`) layered composition. On `<1024px`, characters interlock seamlessly above the headline without center gaps.
-2. **Temporary Campaign Banner (`#promo`)**: Managed by `js/promo.js` featuring the GTA VI poster (`/assets/aistudio/GTA6_poster_090c2fad.webp`).
+2. **Campaign Banners (`#promo`, `#promoSim`)**: Managed by `js/promo.js` featuring the **GTA VI Ultimate Edition** promo (`/assets/aistudio/GTA6_poster_090c2fad.webp`) with left-aligned desktop copy, followed immediately by the **Driving Simulation — Coming Soon** cockpit promotion (`/src/assets/images/driving_simulation_promo_1797603225703.jpg`).
 3. **Most Played Games (`#most-played`)**: Netflix-style horizontal numbered `2:3` poster rail (`#1`–`#10`) powered by `initMostPlayedRail('homeMostPlayedGrid')`. Clicking or pressing Enter on any poster opens the full `#gameModal` trailer/details dialog.
 4. **Choose Your Battlefield (`#consoles`)**: Interactive console/player switcher (`#consoleShowcase`) with smooth swap transitions plus 4 summary cards (`PS4`, `PS5 55"`, `PS5 65"`, `PS5 Pro`) and accompanying-person fee notice.
 5. **Real LVL Café Spaces (`#gallery`)**: 5-photo showcase of the actual Madambakkam rooms with an accessible keyboard/mouse photo lightbox (`#galleryLightbox`).
@@ -99,7 +99,7 @@ python3 -m http.server 8000
 9. **Location (`#location`) & Quick Booking (`#book`)**: Embedded Google Map + WhatsApp form powered by `js/booking.js`.
 
 ### `rooms.html` — Consoles, Pricing & Rate Calculator
-- **Console Setup Cards (`#ps4`, `#ps5-55`, `#ps5-65`, `#ps5-pro`)**: Full specs, per-player hourly tables, popular titles (including **GTA 6** on `PS5 · 65"` and `PS5 Pro`), and filtered game library links.
+- **Console Setup Cards (`#ps4`, `#ps5-55`, `#ps5-65`, `#ps5-pro`)**: Full specs, per-player hourly tables, popular titles (including **GTA 6 Ultimate Edition** on `PS5 · 65"` and `PS5 Pro`, **WWE 2K26**, **Gran Turismo 7**, **Tekken 8**, **Astro Bot**), and filtered game library links.
 - **Interactive Hourly Rate Calculator (`#roomsRateCalculator`)**: Placed below the console list so players can compare rooms first and then pick console (`PS4 · 55"`, `PS5 · 55"`, `PS5 · 65"`, `PS5 Pro`), active players (`1–4`), accompanying guest count (`₹50/hr` each), and an optional *Parent accompanying child (exempt)* checkbox. Dynamically computes total hourly rate and pre-fills the `BOOK THIS SETUP` link.
 
 ### `games.html` — Top 10 & Full Game Library
@@ -135,8 +135,8 @@ Pricing and specs are defined centrally in `window.LVL_CONSOLES` (`js/consoles.j
 |---|---|---:|---:|---:|---:|---|
 | **PS4** | 55" 4K TV | ₹120/hr | ₹190/hr | ₹260/hr | ₹340/hr | WWE 2K25, FC 25, Cricket 24, MK 11, A Way Out |
 | **PS5 (55")** | 55" 4K Neo QLED TV | ₹140/hr | ₹230/hr | ₹320/hr | ₹420/hr | GTA 5, FC 25, Spider-Man: MM, Rocket League, It Takes Two |
-| **PS5 (65")** | 65" 4K QLED TV | ₹160/hr | ₹270/hr | ₹380/hr | ₹500/hr | **GTA 6**, FC 26, WWE 2K25, God of War Ragnarök, Ghost of Tsushima, RDR 2 |
-| **PS5 Pro** | 65" 4K QLED TV | ₹180/hr | ₹310/hr | ₹440/hr | ₹580/hr | **GTA 6**, Marvel's Spider-Man 2, Mortal Kombat 1, GTA 5, Stellar Blade, Ghost of Yōtei |
+| **PS5 (65")** | 65" 4K QLED TV | ₹160/hr | ₹270/hr | ₹380/hr | ₹500/hr | **GTA 6 Ultimate Edition**, WWE 2K26, COD: MW3, Cricket 26, MotoGP 26, AC Black Flag |
+| **PS5 Pro** | 65" 4K QLED TV | ₹180/hr | ₹310/hr | ₹440/hr | ₹580/hr | **GTA 6 Ultimate Edition**, Gran Turismo 7, Tekken 8, Astro Bot, F1 25, WWE 2K25 |
 
 - **Accompanying Persons Policy**: **Rs. 50 per person per hour** is charged for accompanying persons, **except for parents accompanying their children**.
 
@@ -179,16 +179,16 @@ Each title in the `GAMES` array in `js/games.js` uses:
 
 ---
 
-## 6. Temporary Campaign Banner (`js/promo.js`)
+## 6. Promotional Campaign Banners (`js/promo.js`)
 
-Edit the `CONFIG` object at the top of `js/promo.js`:
+Edit the `CAMPAIGNS` array at the top of `js/promo.js`:
 
 | Field | Behavior |
 |---|---|
-| `enabled` | `true` / `false` master toggle |
+| `enabled` | `true` / `false` master toggle per campaign |
 | `start`, `end` | `"YYYY-MM-DD"` local date bounds; auto-hides outside window |
-| `availabilityConfirmed` | `true` by default (`"PLAY GTA 6 NOW AT LVL"` with `PS5 Pro` + `GTA 6` booking link); set `false` for upcoming announcements |
-| `image` | Path to promotional artwork (`/assets/aistudio/GTA6_poster_090c2fad.webp`); set `""` to show the built-in vector sunset skyline |
+| `availabilityConfirmed` | `true` for live releases (`GTA 6 Ultimate Edition`), `false` for upcoming announcements (`Driving Simulation`) |
+| `image` | Path to promotional artwork; set `""` to show the built-in vector sunset skyline |
 | `badge`, `kicker`, `title`, `release`, `headline`, `sub`, `cta` | Editable copy and target booking URL |
 
 - **Preview any date** without editing `CONFIG`: append `?promo_date=2026-12-17` (visible) or `?promo_date=2027-02-01` (expired/hidden) to `index.html`.

@@ -29,6 +29,7 @@
     if (prePlayers) extraLines.push(`Players: ${prePlayers}`);
     if (preGame) extraLines.push(`Game Interest: ${preGame}`);
     if (preInquiry === 'tournament') extraLines.push('Inquiry Type: Group Session / Custom Tournament');
+    else if (preInquiry === 'driving-sim') extraLines.push('Inquiry Type: Driving Simulation Launch Updates / Early Access');
     const extraBlock = extraLines.length ? '\n' + extraLines.join('\n') : '';
     const msg = `Hello LVL Gaming Café! I'd like to book a slot.\n\nName: ${v.name || '(not provided)'}\nPhone: ${v.phone}\nConsole: ${v.console_ || 'Not specified'}\nPreferred Time: ${v.time || 'Flexible'}${extraBlock}\n\nPlease confirm availability. Thank you!`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -48,6 +49,8 @@
     }
     if (timeEl && preInquiry === 'tournament' && !timeEl.value) {
       timeEl.placeholder = 'e.g., Saturday 6 PM · Group / Tournament';
+    } else if (timeEl && preInquiry === 'driving-sim' && !timeEl.value) {
+      timeEl.placeholder = 'e.g., Notify me when Driving Simulation opens';
     }
 
     const fail = msg => { ok.hidden = true; err.textContent = msg; err.hidden = false; phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus(); };
