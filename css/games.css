@@ -333,6 +333,8 @@ body.games-page .game-card {
   border-radius: 4px;
   transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   animation: gameCardIn 0.34s var(--ease-out) both;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
 }
 
 @keyframes gameCardIn {
