@@ -6,6 +6,31 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.hero');
 
+  /* ---------- hero stat counter animation ---------- */
+  (function animateHeroStats() {
+    const nums = [...document.querySelectorAll('.hero-stat-num')];
+    if (!nums.length || reduce.matches) return;
+    const dur = 850;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const specs = nums.map(el => {
+      const raw = el.textContent.trim();
+      const m = raw.match(/^(.*?)(\d+)(\+?)$/);
+      return m ? { el, prefix: m[1], target: parseInt(m[2], 10), suffix: m[3], raw } : null;
+    }).filter(Boolean);
+    const start = performance.now() + 260;
+    function tick(now) {
+      if (now < start) { requestAnimationFrame(tick); return; }
+      const p = Math.min(1, (now - start) / dur);
+      const v = easeOut(p);
+      for (const s of specs) {
+        const cur = p < 1 ? Math.max(s.prefix ? 1 : 0, Math.round(s.target * v)) : s.target;
+        s.el.textContent = `${s.prefix}${cur}${s.suffix}`;
+      }
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
   /* ---------- hero atmosphere: rising motes (pure CSS animation, no rAF loop) ---------- */
   const motes = document.getElementById('heroMotes');
   if (motes && !reduce.matches) {
@@ -69,4 +94,55 @@
       box.replaceChildren(f);
     });
   });
+
+  /* ---------- reviews horizontal scroll buttons ---------- */
+  const revRail = document.getElementById('reviewsRail');
+  if (revRail) {
+    const step = () => Math.max(280, revRail.clientWidth * 0.72);
+    document.getElementById('reviewsPrev')?.addEventListener('click', () => revRail.scrollBy({ left: -step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
+    document.getElementById('reviewsNext')?.addEventListener('click', () => revRail.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
+  }
+
+  /* ---------- real LVL photo gallery lightbox ---------- */
+  const lb = document.getElementById('galleryLightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const galleryCards = [...document.querySelectorAll('.cafe-photo-card')];
+  if (lb && lbImg && galleryCards.length) {
+    let idx = 0, lastEl = null;
+    const show = (i) => {
+      idx = (i + galleryCards.length) % galleryCards.length;
+      const card = galleryCards[idx];
+      lbImg.src = card.dataset.full || card.querySelector('img')?.src || '';
+      lbImg.alt = card.dataset.alt || '';
+      if (lbCap) lbCap.textContent = card.dataset.caption || '';
+    };
+    const open = (i) => {
+      lastEl = document.activeElement;
+      show(i);
+      lb.classList.add('active');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      lb.querySelector('.lb-close')?.focus();
+    };
+    const close = () => {
+      lb.classList.remove('active');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      lastEl?.focus?.();
+    };
+    galleryCards.forEach((card, i) => {
+      card.addEventListener('click', () => open(i));
+    });
+    lb.querySelector('.lb-close')?.addEventListener('click', close);
+    lb.querySelector('.lb-prev')?.addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.lb-next')?.addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
 })();

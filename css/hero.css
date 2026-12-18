@@ -1,242 +1,826 @@
 /* =========================================================
-   LVL HERO — art-directed key-art poster
-
-   Phones & tablets (≤1023px): a dedicated vertical poster.
-     ┌────────────────────────────┐
-     │      Spider-Man swoops in  │   back  (z1)  upper right
-     │ Eve   ┌ KRATOS ┐   Atsu    │   focal (z4)  centre, tallest
-     │ (z3)  │        │   (z2)    │   support left / right
-     └ floor ring + light cones ──┘
-        ENTER THE WORLD / OF GAMING.   title overlaps the stage fade
-        [ BOOK SLOT ]  [ CONSOLES ]    CTAs sit under the characters
-   Every figure is sized from the STAGE HEIGHT (--sh), which is derived
-   from the real viewport height (svh), so short and tall phones both
-   get a balanced poster instead of a scaled-down desktop layout.
-
-   Desktop (≥1024px): the original corner composition, re-fitted.
+   LVL HERO — Arena 3-Zone Composition
+   Left: GTA VI (Lucia & Jason)
+   Center: Eyebrow, Display Headline, CTAs, Illuminated Pedestal Stats
+   Right: Spider-Man (upper) + Kratos (foreground)
+   Mobile (<1024px): Unified character arena on top, copy/CTAs/pedestal below
    ========================================================= */
 
-.hero{
-  --vh100:100vh;
-  --chrome:calc(var(--nav-h) + var(--safe-top));
-  position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-  min-height:calc(var(--vh100) - var(--chrome));
+.hero {
+  --vh100: 100vh;
+  --chrome: calc(var(--nav-h) + var(--safe-top));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(var(--vh100) - var(--chrome));
+  padding-bottom: 18px;
   background:
-    radial-gradient(70% 45% at 50% 36%,rgba(61,139,255,.14),transparent 70%),
-    radial-gradient(60% 40% at 90% 78%,rgba(255,45,77,.12),transparent 70%),
+    radial-gradient(56% 46% at 18% 48%, rgba(255, 45, 77, 0.16), transparent 72%),
+    radial-gradient(56% 46% at 82% 46%, rgba(61, 139, 255, 0.2), transparent 72%),
+    radial-gradient(48% 36% at 50% 82%, rgba(61, 139, 255, 0.18), transparent 74%),
     var(--bg-dark);
 }
-@supports (height:100svh){.hero{--vh100:100svh}}
-
-/* ---------- atmosphere ---------- */
-.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 38%,rgba(0,0,0,.78) 100%);pointer-events:none;z-index:1}
-.hero-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.035) 2px,rgba(0,0,0,.035) 4px);pointer-events:none;z-index:2}
-
-.hero-stage{position:relative;z-index:2;width:100%;pointer-events:none}
-.hero-atmos{position:absolute;inset:0;z-index:0}
-.hero-beam{
-  position:absolute;top:-4%;height:96%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);
-}
-.hero-beam-a{left:50%;width:78%;translate:-50% 0;background:linear-gradient(180deg,rgba(61,139,255,.34),rgba(61,139,255,.06) 70%,transparent);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);opacity:.4}
-.hero-beam-b{left:-6%;width:58%;background:linear-gradient(180deg,rgba(255,45,77,.20),rgba(255,45,77,.03) 72%,transparent);clip-path:polygon(18% 0,70% 0,100% 100%,0 100%);opacity:.12;transform-origin:50% 0;rotate:-8deg}
-.hero-floor{
-  position:absolute;left:50%;bottom:-6%;width:132%;height:40%;translate:-50% 0;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(61,139,255,.42),rgba(61,139,255,.10) 58%,transparent 72%);
-}
-.hero-ring{
-  position:absolute;left:50%;bottom:3%;width:92%;height:15%;translate:-50% 0;border-radius:50%;
-  border:1.5px solid rgba(61,139,255,.6);
-  box-shadow:0 0 22px rgba(61,139,255,.5),inset 0 0 22px rgba(61,139,255,.28);
-}
-.hero-ring::after{content:'';position:absolute;inset:-14%;border-radius:50%;border:1px solid rgba(255,45,77,.4)}
-.hero-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero-motes i{
-  position:absolute;bottom:-4%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
-  background:var(--c,#3d8bff);box-shadow:0 0 8px var(--c,#3d8bff);opacity:0;
-  animation:moteRise var(--t) linear var(--dl) infinite;
-}
-@keyframes moteRise{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.85}100%{opacity:0;transform:translate3d(var(--dx),-340px,0)}}
-
-/* ---------- characters ---------- */
-.hero-game-assembly{
-  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
-  /* fade the lower body so hard-cropped artwork melts into the floor and the headline */
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 74%,transparent 98%);
-          mask-image:linear-gradient(180deg,#000 0,#000 74%,transparent 98%);
-}
-.hero-game-card.game-character-only{
-  position:absolute;
-  left:var(--cx);bottom:var(--b,0);translate:-50% 0;
-  height:var(--h);aspect-ratio:var(--r);
-  margin:0;padding:0;background:none;border:0;box-shadow:none;
-  z-index:var(--z,1);
-}
-.hc-par{
-  width:100%;height:100%;
-  transform:translate3d(var(--px,0px),var(--py,0px),0);
-  will-change:transform;
-}
-.hero-game-card img{
-  display:block;width:100%;height:100%;object-fit:contain;
-  filter:brightness(var(--br,.92)) drop-shadow(0 0 1px var(--rim,rgba(61,139,255,.9))) drop-shadow(0 6px 18px rgba(0,0,0,.6)) drop-shadow(0 0 18px var(--glow,rgba(61,139,255,.28)));
+@supports (height: 100svh) {
+  .hero {
+    --vh100: 100svh;
+  }
 }
 
-/* Poster composition for phones (portrait) — values are fractions of stage height / width */
-.hero-stage{
-  --sh:clamp(236px,calc(var(--vh100) - var(--chrome) - var(--dock-h) - var(--safe-bottom) - 468px),480px);
-  height:var(--sh);
+/* ---------- background atmosphere & cyber arena floor ---------- */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 44%, rgba(2, 4, 10, 0.82) 100%),
+    linear-gradient(180deg, rgba(3, 7, 18, 0.42) 0%, transparent 18%, transparent 88%, rgba(5, 7, 13, 0.72) 100%);
+  pointer-events: none;
+  z-index: 2;
 }
-.hc-kratos{--cx:50%;--h:min(calc(var(--sh)*.86),calc(60vw/.7478));--r:.7478;--b:-3%;--z:4;--br:1;--rim:rgba(150,190,255,.95)}
-.hc-eve{--cx:17%;--h:min(calc(var(--sh)*.80),calc(40vw/.4926));--r:.4926;--b:-1%;--z:3;--br:.95;--rim:rgba(255,45,77,.85);--glow:rgba(255,45,77,.22)}
-.hc-atsu{--cx:83%;--h:min(calc(var(--sh)*.68),calc(42vw/.6909));--r:.6909;--b:0%;--z:2;--br:.86;--glow:rgba(220,38,62,.28)}
-.hc-spidey{--cx:64%;--h:min(calc(var(--sh)*.46),calc(54vw/1.0933));--r:1.0933;--b:50%;--z:1;--br:.9}
+.hero-scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
 
-/* edge-anchored supporting cast: guaranteed inside the screen at every width */
-.hero-game-card.game-character-only.hc-atsu{left:auto;right:2.5%;translate:0 0}
-.hero-game-card.game-character-only.hc-eve{left:2.5%;translate:0 0}
+.hero-atmos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: atmosIn 0.85s ease both;
+}
 
-/* ---------- copy ---------- */
-.hero-copy{position:relative;z-index:5;width:100%;padding:0 20px;margin-top:calc(var(--sh)*-.1)}
-.hero-eyebrow{
-  font-family:var(--font-mono);font-size:clamp(.6rem,3.1vw,.74rem);color:var(--neon-blue);
-  letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;white-space:nowrap;
-  
+.hero-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.78;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
 }
-.hero-title{
-  display:flex;flex-direction:column;align-items:center;
-  font-family:var(--font-display);font-weight:900;line-height:1;text-transform:uppercase;
-  font-size:clamp(2.1rem,11.4vw,4.6rem);line-height:.98;
-  text-shadow:0 2px 24px rgba(0,0,0,.85);
+.hero-aura-blue {
+  width: min(70vw, 520px);
+  height: min(70vw, 520px);
+  right: 4%;
+  top: 12%;
+  background: radial-gradient(circle, rgba(61, 139, 255, 0.42), rgba(61, 139, 255, 0.08) 62%, transparent 76%);
+  animation: auraBreath 7.5s ease-in-out infinite alternate;
 }
-.hero-title .ln{display:block;overflow:hidden;padding:.06em 0}
-.hero-title .ln>span{display:block}
-.hero-title .red{color:var(--red);text-shadow:0 2px 24px rgba(255,45,77,.35)}
-.hero-sub{font-family:var(--font-display);font-weight:700;font-size:clamp(.72rem,3.5vw,1rem);letter-spacing:.34em;color:#cfe0ff;margin-top:10px;padding-left:.34em}
-.hero-ctas{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto 0;width:min(100%,340px)}
-.hero-ctas .btn-primary{width:100%;font-size:.82rem;min-height:54px;box-shadow:0 8px 26px rgba(255,45,77,.35)}
-.hero-ctas .btn-outline{width:100%;font-size:.74rem;min-height:48px}
-.hero-stats{
-  position:relative;z-index:5;width:100%;padding:0 16px;margin:16px 0 0;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+.hero-aura-red {
+  width: min(68vw, 480px);
+  height: min(68vw, 480px);
+  left: 2%;
+  top: 18%;
+  background: radial-gradient(circle, rgba(255, 45, 77, 0.36), rgba(255, 45, 77, 0.07) 60%, transparent 76%);
+  animation: auraBreath 8.5s ease-in-out 0.8s infinite alternate-reverse;
 }
-.hero-stat{text-align:center;min-width:0}
-.hero-stat-num{font-family:var(--font-display);font-size:1.2rem;font-weight:900;color:#fff;white-space:nowrap}
-.hero-stat{border-top:2px solid var(--red);padding-top:8px}
-.hero-stat-label{font-size:.72rem;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;line-height:1.15}
-.scroll-indicator{display:none}
 
-/* ---------- entrance: content is visible from first paint; the cast simply arrives over it (~1.2s) ---------- */
-.hero-atmos{animation:atmosIn .9s ease both}
-.hero-game-card{animation:heroRise .8s var(--ease-out) var(--d,0s) both}
-.hc-kratos{--d:0s;animation-name:heroFocal;animation-duration:.7s}
-.hc-eve{--d:.12s}
-.hc-atsu{--d:.2s}
-.hc-spidey{--d:.32s;animation-name:heroSwoop;animation-duration:.9s}
-.hero-title .ln>span{animation:lineUp .6s var(--ease-out) .05s both}
-.hero-title .ln:nth-child(2)>span{animation-delay:.16s}
-@keyframes atmosIn{from{opacity:0}to{opacity:1}}
-@keyframes heroRise{from{opacity:0;transform:translate3d(0,30px,0) scale(.96)}to{opacity:1;transform:none}}
-/* focal character: visible from the first paint (helps LCP), only slides up */
-@keyframes heroFocal{from{opacity:.02;transform:translate3d(0,24px,0) scale(.97)}to{opacity:1;transform:none}}
-@keyframes heroSwoop{from{opacity:0;transform:translate3d(60px,-40px,0) rotate(8deg) scale(.9)}to{opacity:1;transform:none}}
-@keyframes lineUp{from{transform:translate3d(0,100%,0)}to{transform:none}}
-
-/* idle life — slow, small, offset per character */
-.hero-game-card img{animation:heroFloat var(--ft,6s) ease-in-out 1.2s infinite alternate}
-.hc-eve img{--ft:6.8s}
-.hc-atsu img{--ft:7.4s}
-.hc-spidey img{--ft:5.2s;animation-name:heroFloatTilt}
-@keyframes heroFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-6px,0)}}
-@keyframes heroFloatTilt{from{transform:translate3d(0,2px,0) rotate(-.8deg)}to{transform:translate3d(0,-7px,0) rotate(1deg)}}
-.hero-ring{animation:ringPulse 4.2s ease-in-out infinite}
-@keyframes ringPulse{0%,100%{opacity:.75}50%{opacity:1}}
-
-/* ---------- very short phones ---------- */
-@media (max-height:790px) and (max-width:1023px){
-  .hero-eyebrow{margin-bottom:6px}
-  .hero-sub{margin-top:6px}
-  .hero-stat-label{font-size:.64rem;letter-spacing:.8px}
-  .hero-ctas{margin-top:14px;gap:8px}
-  .hero-ctas .btn-primary{min-height:50px}
-  .hero-ctas .btn-outline{min-height:44px}
-  .hero-stats{margin-top:12px}
-  .hero-stage{--sh:clamp(206px,calc(var(--vh100) - var(--chrome) - var(--dock-h) - var(--safe-bottom) - 470px),520px)}
+.hero-beam {
+  position: absolute;
+  top: -10%;
+  height: 112%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
 }
-/* ---------- tablets (portrait) ---------- */
-@media (min-width:700px) and (max-width:1023px){
-  .hero-stage{--sh:clamp(340px,calc(var(--vh100) - var(--chrome) - var(--dock-h) - var(--safe-bottom) - 400px),640px);max-width:760px}
-  .hero-title{font-size:clamp(2.6rem,7vw,3.8rem)}
-  .hero-eyebrow{font-size:.85rem;letter-spacing:5px}
-  .hero-ctas{flex-direction:row;width:auto;gap:16px;justify-content:center}
-  .hero-ctas .btn-primary,.hero-ctas .btn-outline{width:auto;min-width:230px}
-  .hero-stats{max-width:560px;margin-inline:auto}
-  .hero-stat-num{font-size:1.7rem}
-  .hc-kratos{--h:min(calc(var(--sh)*.95),calc(60vw/.7478))}
+.hero-beam-a {
+  left: 26%;
+  width: 48%;
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(255, 45, 77, 0.24), rgba(61, 139, 255, 0.06) 72%, transparent);
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+  opacity: 0.52;
+  rotate: -12deg;
 }
-/* ---------- landscape phones: poster left, copy right ---------- */
-@media (orientation:landscape) and (max-height:520px) and (max-width:1023px){
-  :root{--dock-h:0px}
-  .dock{display:none!important}
-  body{padding-bottom:0}
-  .hero{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;min-height:calc(var(--vh100) - var(--chrome) - var(--dock-h) - var(--safe-bottom));text-align:left}
-  .hero-stage{--sh:clamp(200px,calc(var(--vh100) - var(--chrome) - var(--dock-h) - var(--safe-bottom) - 28px),400px);grid-column:1;grid-row:1/3;align-self:end;max-width:none}
-  .hero-copy{grid-column:2;grid-row:1;margin-top:0;padding:8px 24px 0 8px;align-self:end}
-  .hero-stats{grid-column:2;grid-row:2;margin-top:6px;padding:0 24px 8px 8px;align-self:start}
-  .hero-title{align-items:flex-start;font-size:clamp(1.5rem,5.4vw,2.4rem)}
-  .hero-ctas{flex-direction:column;align-items:flex-start;width:auto;max-width:100%;margin:12px 0 0;gap:8px}
-  .hero-ctas .btn-primary,.hero-ctas .btn-outline{width:auto;min-height:44px;padding:12px 22px;font-size:.66rem;white-space:normal;text-align:center}
-  .hero-stats{grid-template-columns:repeat(4,auto);justify-content:start;gap:14px}
-  .hero-stat-num{font-size:1.05rem}
-  .hero-eyebrow{white-space:normal}
+.hero-beam-b {
+  left: 74%;
+  width: 50%;
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(61, 139, 255, 0.3), rgba(255, 45, 77, 0.05) 74%, transparent);
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+  opacity: 0.56;
+  rotate: 12deg;
+}
+
+/* Concentric cyber-arena floor rings */
+.hero-arena-rings {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: min(1240px, 96vw);
+  height: 124px;
+  translate: -50% 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.arena-floor-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 88%;
+  height: 98px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(61, 139, 255, 0.42), rgba(255, 45, 77, 0.18) 54%, transparent 78%);
+  animation: ringPulse 4.2s ease-in-out infinite;
+}
+.arena-ring {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 50%;
+  animation: ringPulse 4.2s ease-in-out infinite;
+}
+.arena-ring-outer {
+  bottom: -8px;
+  width: 96%;
+  height: 78px;
+  border: 2px solid rgba(255, 45, 77, 0.82);
+  box-shadow:
+    0 0 24px rgba(255, 45, 77, 0.58),
+    inset 0 0 18px rgba(255, 45, 77, 0.28);
+}
+.arena-ring-inner {
+  bottom: 2px;
+  width: 78%;
+  height: 64px;
+  border: 2px solid rgba(61, 139, 255, 0.92);
+  box-shadow:
+    0 0 28px rgba(61, 139, 255, 0.72),
+    inset 0 0 20px rgba(61, 139, 255, 0.36);
+}
+
+.hero-motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-motes i {
+  position: absolute;
+  bottom: -4%;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c, #3d8bff);
+  box-shadow: 0 0 8px var(--c, #3d8bff);
+  opacity: 0;
+  animation: moteRise var(--t) linear var(--dl) infinite;
+}
+@keyframes moteRise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  12% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(var(--dx), -360px, 0); }
+}
+
+/* ---------- layout wrapper (Mobile: stage on top, copy below; Desktop: 3-zone) ---------- */
+.hero-inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Mobile character stage holds both left & right characters side-by-side */
+.hero-stage-mobile-wrap {
+  display: contents;
+}
+
+.hero-side {
+  position: relative;
+  pointer-events: none;
+}
+
+.hero-char {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.hero-char .hc-par {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+.hero-char img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hero-gta6-img {
+  filter:
+    drop-shadow(-10px 4px 24px rgba(255, 45, 77, 0.36))
+    drop-shadow(10px 4px 24px rgba(61, 139, 255, 0.34))
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78));
+  animation: gtaFloat 6.5s ease-in-out 0.95s infinite alternate;
+}
+.hero-kratos-img {
+  filter:
+    drop-shadow(-10px 4px 24px rgba(61, 139, 255, 0.36))
+    drop-shadow(10px 4px 24px rgba(255, 45, 77, 0.34))
+    drop-shadow(0 12px 22px rgba(0, 0, 0, 0.78));
+  animation: gtaFloat 7s ease-in-out 1.1s infinite alternate-reverse;
+}
+.hero-spidey-img {
+  filter:
+    drop-shadow(0 8px 24px rgba(61, 139, 255, 0.42))
+    drop-shadow(6px 0 18px rgba(255, 45, 77, 0.32));
+  animation: spideyFloat 5.6s ease-in-out 1.05s infinite alternate;
+}
+
+.hero-art-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid rgba(61, 139, 255, 0.35);
+  background: rgba(5, 7, 13, 0.9);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  color: #fff;
+}
+
+/* ---------- Mobile (<1024px) Unified Character Stage ---------- */
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 4px;
+    justify-content: flex-start;
+  }
+  .hero-arena-rings {
+    top: calc(clamp(236px, 35svh, 350px) - 82px);
+    bottom: auto;
+    height: 82px;
+    width: 112vw;
+  }
+  .arena-ring-outer { height: 62px; bottom: 0; }
+  .arena-ring-inner { height: 48px; bottom: 7px; }
+  .hero-center {
+    margin-top: 8px;
+  }
+  .hero-stage-mobile-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: min(100%, 440px);
+    height: clamp(236px, 35svh, 350px);
+    padding: 4px 2px 0;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  }
+  .hero-side-left {
+    width: 56%;
+    height: 100%;
+    margin-right: -13%;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .hero-char-gta6 {
+    width: 100%;
+    height: 98%;
+    justify-content: flex-end;
+    animation: charEnterLeft 0.85s var(--ease-out) both;
+  }
+  .hero-char-gta6 .hc-par {
+    justify-content: flex-end;
+  }
+  .hero-char-gta6 img {
+    object-position: right bottom;
+  }
+  .hero-side-right {
+    width: 57%;
+    height: 100%;
+    margin-left: 0;
+    z-index: 3;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+  .hero-char-spidey {
+    position: absolute;
+    top: -1%;
+    right: -2%;
+    width: 72%;
+    height: 55%;
+    z-index: 1;
+    animation: charEnterTopRight 0.9s var(--ease-out) 0.14s both;
+  }
+  .hero-char-kratos {
+    position: relative;
+    width: 84%;
+    height: 89%;
+    z-index: 2;
+    margin-left: -2%;
+    justify-content: flex-start;
+    animation: charEnterRight 0.85s var(--ease-out) 0.08s both;
+  }
+  .hero-char-kratos .hc-par {
+    justify-content: flex-start;
+  }
+  .hero-char-kratos img {
+    object-position: left bottom;
+  }
+}
+
+/* ---------- Center Copy, CTAs & Pedestal ---------- */
+.hero-center {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 620px;
+  margin-top: -4px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 2.8vw, 0.84rem);
+  color: #6ea8ff;
+  letter-spacing: clamp(2px, 0.8vw, 4.5px);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-shadow: 0 0 12px rgba(61, 139, 255, 0.45);
+  animation: heroFadeUp 0.55s var(--ease-out) 0.05s both;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.96;
+  text-transform: uppercase;
+  font-size: clamp(2.15rem, 10.2vw, 4.55rem);
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.9), 0 0 18px rgba(61, 139, 255, 0.18);
+  text-wrap: balance;
+}
+.hero-title .ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.12em;
+}
+.hero-title .ln > span {
+  display: block;
+  animation: lineUp 0.6s var(--ease-out) 0.08s both;
+}
+.hero-title .ln:nth-child(2) > span {
+  animation-delay: 0.18s;
+}
+.hero-title .red {
+  color: var(--red);
+  text-shadow: 0 0 28px rgba(255, 45, 77, 0.55), 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.76rem, 3.2vw, 1.05rem);
+  letter-spacing: 0.34em;
+  color: #dbe8ff;
+  margin-top: 10px;
+  padding-left: 0.34em;
+  animation: heroFadeUp 0.55s var(--ease-out) 0.28s both;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  width: min(100%, 340px);
+  animation: heroFadeUp 0.6s var(--ease-out) 0.36s both;
+}
+.hero-ctas .btn-primary,
+.hero-ctas .btn-outline {
+  width: 100%;
+  min-height: 48px;
+  font-size: 0.76rem;
+  clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+}
+.hero-btn-book {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 26px rgba(255, 45, 77, 0.48), inset 0 0 12px rgba(255, 255, 255, 0.15);
+}
+.hero-btn-book::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: ctaSheen 5.2s ease-in-out 1.4s infinite;
+  pointer-events: none;
+}
+.hero-btn-lib {
+  background: rgba(8, 15, 34, 0.85);
+  border: 1.5px solid rgba(61, 139, 255, 0.8);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(61, 139, 255, 0.25);
+}
+
+/* ---------- Futuristic Stats Pedestal ---------- */
+.hero-pedestal {
+  position: relative;
+  z-index: 6;
+  width: min(100%, 660px);
+  margin: 20px auto 0;
+  padding: 12px 6px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: linear-gradient(180deg, rgba(12, 22, 48, 0.9), rgba(5, 9, 20, 0.96));
+  border-top: 2px solid rgba(61, 139, 255, 0.85);
+  border-bottom: 1px solid rgba(61, 139, 255, 0.3);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow:
+    0 -6px 24px rgba(61, 139, 255, 0.25),
+    0 12px 32px rgba(0, 0, 0, 0.72),
+    inset 0 1px 14px rgba(61, 139, 255, 0.22);
+  animation: heroFadeUp 0.65s var(--ease-out) 0.44s both;
+}
+
+.hero-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 6px;
+  min-width: 0;
+}
+.hero-stat + .hero-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(61, 139, 255, 0.65), transparent);
+}
+.hero-stat-ico {
+  width: 20px;
+  height: 20px;
+  color: #cfe4ff;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 6px rgba(61, 139, 255, 0.55));
+}
+.hero-stat-ico svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4vw, 1.7rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 2vw, 0.72rem);
+  color: #b7c8e6;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 3px;
+  line-height: 1.15;
+}
+
+.scroll-indicator {
+  display: none;
+}
+
+/* ---------- Animations ---------- */
+@keyframes atmosIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes charEnterLeft {
+  from { opacity: 0; transform: translate3d(-44px, 16px, 0) scale(0.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes charEnterRight {
+  from { opacity: 0; transform: translate3d(44px, 16px, 0) scale(0.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes charEnterTopRight {
+  from { opacity: 0; transform: translate3d(36px, -28px, 0) scale(0.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes gtaFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -8px, 0); }
+}
+@keyframes spideyFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-4px, -10px, 0); }
+}
+@keyframes lineUp {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: none; }
+}
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes auraBreath {
+  from { opacity: 0.65; }
+  to { opacity: 0.95; }
+}
+@keyframes ctaSheen {
+  0%, 55% { transform: translateX(-160%) skewX(-18deg); }
+  85%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
+
+/* ---------- Short Phones ---------- */
+@media (max-height: 740px) and (max-width: 1023px) {
+  .hero-stage-mobile-wrap {
+    height: clamp(205px, 32svh, 280px);
+  }
+  .hero-arena-rings {
+    top: calc(clamp(205px, 32svh, 280px) - 74px);
+    height: 74px;
+  }
+  .hero-center { margin-top: 8px; }
+  .hero-eyebrow { margin-bottom: 4px; }
+  .hero-ctas { margin-top: 12px; gap: 8px; }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-outline { min-height: 44px; padding: 10px 20px; }
+  .hero-pedestal { margin-top: 14px; padding: 10px 4px; }
+}
+
+/* ---------- Tablets Portrait ---------- */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .hero-stage-mobile-wrap {
+    width: min(86vw, 560px);
+    height: clamp(290px, 39svh, 400px);
+  }
+  .hero-arena-rings {
+    top: calc(clamp(290px, 39svh, 400px) - 84px);
+    height: 84px;
+  }
+  .hero-ctas {
+    flex-direction: row;
+    width: auto;
+    gap: 16px;
+    justify-content: center;
+  }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-outline {
+    width: auto;
+    min-width: 220px;
+  }
+}
+
+/* ---------- Landscape Phones ---------- */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1023px) {
+  :root { --dock-h: 0px; }
+  .dock { display: none !important; }
+  body { padding-bottom: 0; }
+  .hero { padding: 6px 12px 10px; justify-content: center; }
+  .hero-arena-rings { top: auto; bottom: 0; height: 90px; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-stage-mobile-wrap { display: contents; }
+  .hero-side-left {
+    width: 100%;
+    height: clamp(210px, calc(var(--vh100) - var(--chrome) - 16px), 330px);
+    margin-left: 0;
+  }
+  .hero-side-right { display: none; }
+  .hero-center { padding: 0 8px; }
+  .hero-title { font-size: clamp(1.55rem, 4.6vw, 2.2rem); }
+  .hero-ctas { flex-direction: row; width: auto; gap: 10px; margin-top: 10px; }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-outline { width: auto; min-height: 40px; padding: 8px 14px; font-size: 0.62rem; }
+  .hero-pedestal { margin-top: 10px; padding: 8px 4px; }
+  .hero-stat-ico { display: none; }
 }
 
 /* =========================================================
-   DESKTOP (≥1024px) — original corner composition, re-fitted
+   DESKTOP (>=1024px) — 3-Zone Arena:
+   Left: GTA VI | Center: Headline + CTAs + Pedestal | Right: Spider-Man + Kratos
    ========================================================= */
-@media (min-width:1024px){
-  .hero{min-height:100vh;padding:2rem}
-  .hero-stage{position:absolute;inset:var(--nav-h) 0 0;height:auto;width:auto;--sh:min(78vh,760px)}
-  .hero-game-assembly{-webkit-mask-image:none;mask-image:none}
-  .hero-atmos{display:none}
-  .hero-copy{margin-top:0;padding:0;width:auto;max-width:min(760px,48vw)}
-  .hero-title{font-size:clamp(2.6rem,4.4vw,4.6rem)}
-  .hero-eyebrow{font-size:.78rem;letter-spacing:6px;margin-bottom:22px}
-  .hero-ctas{flex-direction:row;width:auto;gap:16px;margin-top:38px;justify-content:center}
-  .hero-ctas .btn-primary,.hero-ctas .btn-outline{width:auto;font-size:.7rem;white-space:nowrap}
-  .hero-stats{position:relative;display:flex;gap:44px;margin-top:54px;width:auto;justify-content:center;padding:0}
-  .hero-stat-num{font-size:2rem}
-  .hero-stat-label{font-size:.78rem}
-  .scroll-indicator{
-    display:flex;position:absolute;bottom:26px;left:50%;translate:-50% 0;z-index:6;
-    flex-direction:column;align-items:center;gap:6px;text-decoration:none;min-width:44px;min-height:60px;
+@media (min-width: 1024px) {
+  .hero {
+    min-height: calc(var(--vh100) - var(--chrome));
+    padding: 12px 0 18px;
+    justify-content: flex-end;
   }
-  .scroll-dot{width:4px;height:4px;border-radius:50%;background:var(--neon-blue)}
-  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--neon-blue),transparent)}
-  .scroll-indicator{animation:scrollBob 2s ease-in-out infinite}
-  @keyframes scrollBob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .hero-inner {
+    position: relative;
+    height: clamp(540px, calc(var(--vh100) - var(--chrome) - 24px), 800px);
+    display: block;
+  }
+  .hero-stage-mobile-wrap {
+    display: contents;
+  }
 
-  /* characters: top corners + lower corners, sized from viewport height so they never crowd the copy */
-  .hero-game-card.game-character-only.hc-atsu{--cx:auto;right:auto;left:2%;translate:0 0;--h:min(52vh,calc(23vw/.6909));--b:auto;top:7%;--z:2}
-  .hero-game-card.game-character-only.hc-eve{--cx:auto;left:11%;translate:0 0;--h:min(58vh,calc(15vw/.4926));--b:-3%;--z:3}
-  .hero-game-card.game-character-only.hc-kratos{--cx:auto;left:auto;right:10%;translate:0 0;--h:min(66vh,calc(24vw/.7478));--b:-3%;--z:3}
-  .hero-game-card.game-character-only.hc-spidey{--cx:auto;left:auto;right:1%;translate:0 0;--h:min(40vh,calc(24vw/1.0933));--b:auto;top:8%;--z:2}
-}
-@media (min-width:1024px) and (max-width:1199px){
-  .hero-copy{max-width:min(520px,44vw)}
-  .hero-stats{gap:26px}
-  .hero-stat-label{font-size:.7rem;letter-spacing:1px}
-  .hero-game-card.game-character-only.hc-kratos{right:3%;--h:min(56vh,calc(20vw/.7478))}
-  .hero-game-card.game-character-only.hc-eve{left:7%;--h:min(52vh,calc(13vw/.4926))}
-  .hero-game-card.game-character-only.hc-atsu{--h:min(48vh,calc(20vw/.6909))}
-  .hero-game-card.game-character-only.hc-spidey{--h:min(36vh,calc(21vw/1.0933))}
+  /* LEFT: GTA VI */
+  .hero-side-left {
+    position: absolute;
+    left: clamp(0px, 1.2vw, 24px);
+    bottom: 0;
+    width: clamp(260px, 31vw, 470px);
+    height: 94%;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  }
+  .hero-char-gta6 {
+    width: 100%;
+    height: 100%;
+    animation: charEnterLeft 0.9s var(--ease-out) both;
+  }
+
+  /* RIGHT: Spider-Man (upper) + Kratos (foreground) */
+  .hero-side-right {
+    position: absolute;
+    right: clamp(0px, 1.2vw, 24px);
+    top: 0;
+    bottom: 0;
+    width: clamp(270px, 33vw, 500px);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .hero-char-spidey {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    width: 68%;
+    height: 52%;
+    z-index: 1;
+    animation: charEnterTopRight 0.95s var(--ease-out) 0.12s both;
+  }
+  .hero-char-kratos {
+    position: absolute;
+    bottom: 0;
+    right: clamp(24px, 4vw, 68px);
+    width: 72%;
+    height: 78%;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+    animation: charEnterRight 0.9s var(--ease-out) 0.06s both;
+  }
+
+  /* CENTER: Eyebrow + Headline + CTAs + Pedestal */
+  .hero-center {
+    position: relative;
+    z-index: 6;
+    height: 100%;
+    justify-content: space-between;
+    padding: clamp(18px, 3.6vh, 46px) clamp(240px, 23vw, 370px) 18px;
+  }
+  .hero-copy {
+    margin-top: auto;
+    margin-bottom: auto;
+    max-width: 640px;
+  }
+  .hero-eyebrow {
+    font-size: clamp(0.72rem, 1vw, 0.88rem);
+    letter-spacing: 5px;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 4.7vw, 4.75rem);
+  }
+  .hero-sub {
+    margin-top: 10px;
+    font-size: clamp(0.88rem, 1.25vw, 1.15rem);
+    letter-spacing: 0.36em;
+  }
+  .hero-ctas {
+    flex-direction: row;
+    width: auto;
+    gap: 18px;
+    margin: 26px auto 0;
+    justify-content: center;
+  }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-outline {
+    width: auto;
+    min-width: 210px;
+    min-height: 52px;
+    padding: 14px 30px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  .hero-pedestal {
+    width: min(100%, 640px);
+    margin: 18px auto 0;
+    padding: 14px 10px;
+  }
+  .hero-stat-ico {
+    width: 24px;
+    height: 24px;
+  }
+  .hero-stat-num {
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 1.4px;
+  }
 }
 
-/* ---------- reduced motion: static poster ---------- */
-@media (prefers-reduced-motion:reduce){
-  .hero-motes{display:none}
-  .hc-par{will-change:auto}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .hero-center {
+    padding-left: 225px;
+    padding-right: 235px;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 3.8vw, 3.3rem);
+  }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-outline {
+    min-width: 175px;
+    padding: 12px 20px;
+    font-size: 0.68rem;
+  }
+  .hero-side-left {
+    width: 260px;
+  }
+  .hero-side-right {
+    width: 280px;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-motes { display: none; }
+  .hero-char .hc-par,
+  .hero-aura { will-change: auto; }
+  .hero-char,
+  .hero-gta6-img,
+  .hero-kratos-img,
+  .hero-spidey-img,
+  .hero-eyebrow,
+  .hero-sub,
+  .hero-ctas,
+  .hero-pedestal,
+  .hero-aura,
+  .arena-floor-glow,
+  .arena-ring,
+  .hero-btn-book::after {
+    animation: none !important;
+  }
 }

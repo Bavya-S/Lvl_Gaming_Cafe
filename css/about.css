@@ -45,16 +45,6 @@
   0%,100%{filter:drop-shadow(0 0 40px var(--neon-blue)) drop-shadow(0 0 80px var(--neon-purple))}
   50%{filter:drop-shadow(0 0 60px var(--neon-blue)) drop-shadow(0 0 120px var(--neon-purple)) brightness(1.2)}
 }
-.about-visual-ring{
-  position:absolute;width:110%;height:110%;
-  border:1px solid rgba(61,139,255,0.15);border-radius:50%;
-  animation:ringRotate 10s linear infinite;
-}
-.about-visual-ring2{
-  position:absolute;width:130%;height:130%;
-  border:1px solid rgba(220,38,62,0.1);border-radius:50%;
-  animation:ringRotate 15s linear infinite reverse;
-}
 @keyframes ringRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 /* Map & contact */
@@ -165,4 +155,35 @@
     .gallery-item img, .gallery-item video {
       height: 360px; /* Adjusted optimized height for mobile layout sizing */
     }
+  }
+  .about-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .about-gal-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    background: rgba(10, 16, 32, 0.9);
+    border: 1px solid rgba(61, 139, 255, 0.35);
+    border-radius: 4px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .about-gal-btn:hover {
+    border-color: var(--red);
+    background: var(--red);
+  }
+  .about-gal-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--neon-blue);
+    letter-spacing: 2px;
   }

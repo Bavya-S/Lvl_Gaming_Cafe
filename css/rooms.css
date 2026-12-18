@@ -341,8 +341,51 @@
   margin-left: 6px;
 }
 
+/* Interactive hourly rate calculator */
+.rate-calc{
+  max-width:950px;margin:48px auto 0;padding:24px;border-radius:14px;
+  border:1px solid rgba(61,139,255,.26);
+  background:linear-gradient(135deg,rgba(14,22,44,.9),rgba(8,13,26,.94));
+}
+.rate-calc-top{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;
+  padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.rate-calc-title{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:#fff;letter-spacing:1px}
+.rate-calc-total-box{text-align:right}
+.rate-calc-total-lbl{display:block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:1.5px;color:var(--text-muted)}
+.rate-calc-total{font-family:var(--font-display);font-size:1.75rem;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+.rate-calc-controls{display:grid;gap:16px;margin-top:18px}
+.rate-calc-lbl{display:block;font-family:var(--font-mono);font-size:.7rem;color:#9ec1ff;letter-spacing:1.6px;margin-bottom:8px}
+.rate-calc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.calc-pill{
+  min-height:42px;padding:8px 14px;border-radius:6px;cursor:pointer;
+  border:1px solid rgba(140,165,220,.25);background:rgba(255,255,255,.03);
+  color:#d9e4f5;font-family:var(--font-display);font-size:.64rem;font-weight:700;letter-spacing:1px;
+  transition:border-color .18s,background-color .18s,color .18s;
+}
+.calc-pill:hover{border-color:var(--neon-blue);color:#fff}
+.calc-pill.is-active{background:var(--neon-blue);border-color:var(--neon-blue);color:#030712}
+.rate-calc-extras{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.calc-extra-field{display:flex;align-items:center;gap:10px;color:#e2e8f0;font-size:.98rem}
+.calc-extra-field input{
+  width:70px;min-height:42px;padding:6px 10px;border-radius:4px;
+  border:1px solid rgba(140,165,220,.32);background:#0b1222;color:#fff;
+  font-family:var(--font-mono);font-size:1rem;text-align:center;
+}
+.calc-exempt-check{display:flex;align-items:center;gap:10px;color:#cbd5e1;font-size:.95rem;cursor:pointer}
+.calc-exempt-check input{width:18px;height:18px;accent-color:var(--neon-blue)}
+.rate-calc-foot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  margin-top:20px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.12);
+}
+.rate-calc-breakdown{font-family:var(--font-mono);font-size:.8rem;color:#cfe0ff}
+.rate-calc-foot .btn-primary{padding:12px 24px;min-height:46px;font-size:.66rem}
+
 /* Tablet & Mobile Responsiveness Breakpoint */
 @media (max-width: 768px) {
+  .rate-calc{padding:18px}
+  .rate-calc-total-box{text-align:left}
   .console-card {
     flex-direction: column;
   }
