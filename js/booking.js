@@ -61,8 +61,14 @@
       if (!num) return fail('Enter a valid 10-digit mobile number (for example 98765 43210).');
       clear();
       const url = window.buildBookingUrl({ name: f('name').value.trim(), phone: '+91 ' + num.slice(0, 5) + ' ' + num.slice(5), console_: f('console').value, time: f('time').value.trim() });
-      const w = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!w) { window.location.href = url; return; }   // pop-up blocked → same tab
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
       // honest feedback: we opened WhatsApp, we have not booked anything
       ok.textContent = 'WhatsApp opened with your request. Send the message to complete it. Your slot is confirmed only when the café replies.';
       ok.hidden = false;

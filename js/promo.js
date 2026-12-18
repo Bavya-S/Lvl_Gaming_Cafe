@@ -18,22 +18,22 @@ const CONFIG = {
   id: 'gta6',
   start: '2026-11-01',
   end: '2027-01-31',
-  availabilityConfirmed: false,
+  availabilityConfirmed: true,
   image: '/assets/aistudio/GTA6_poster_090c2fad.webp',
-  imageAlt: 'Grand Theft Auto VI promo poster featuring Lucia and Jason',
-  badge: 'LIMITED CAMPAIGN',
-  kicker: 'MOST ANTICIPATED GAME',
+  imageAlt: 'Grand Theft Auto VI Lucia and Jason Vice City campaign artwork',
+  badge: 'OUT NOW · PLAY AT LVL',
+  kicker: 'NOW IN PRIVATE ROOMS',
   title: ['GRAND THEFT AUTO', 'VI'],
-  release: 'COMING 19 NOV 2026 · PS5',
+  release: 'OUT NOW · 4K HDR ON PS5 65" & PS5 PRO',
   headline: {
-    confirmed: 'PLAY GTA 6 AT LVL GAMING CAFÉ',
+    confirmed: 'PLAY GTA 6 NOW AT LVL',
     unconfirmed: 'GTA VI IS COMING TO PS5'
   },
   sub: {
-    confirmed: 'Lock in your private PS5 suite at LVL Gaming Café and be among the first to play.',
+    confirmed: 'GTA VI is already out — drop into Vice City & Leonida on our 65" 4K QLED PS5 & PS5 Pro setups. Lock in your session today.',
     unconfirmed: 'Get ready for Leonida on our 4K QLED PS5 & PS5 Pro setups. Follow us on Instagram for launch updates.'
   },
-  cta: { label: 'BOOK A SLOT', href: 'booking.html?game=GTA%20VI' }
+  cta: { label: 'PLAY GTA 6 · BOOK SLOT', href: 'booking.html?console=ps5-pro&game=GTA%206' }
 };
 
 (function () {

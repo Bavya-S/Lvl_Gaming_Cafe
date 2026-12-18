@@ -187,11 +187,11 @@ Edit the `CONFIG` object at the top of `js/promo.js`:
 |---|---|
 | `enabled` | `true` / `false` master toggle |
 | `start`, `end` | `"YYYY-MM-DD"` local date bounds; auto-hides outside window |
-| `availabilityConfirmed` | `false` renders `"GTA VI IS COMING TO PS5"` (`unconfirmed`); `true` switches to `"PLAY GTA 6 AT LVL GAMING CAFÉ"` (`confirmed`) |
-| `image` | Path to promotional artwork (currently `/assets/aistudio/GTA6_poster_090c2fad.webp`); set `""` to show the built-in vector sunset skyline |
+| `availabilityConfirmed` | `true` by default (`"PLAY GTA 6 NOW AT LVL"` with `PS5 Pro` + `GTA 6` booking link); set `false` for upcoming announcements |
+| `image` | Path to promotional artwork (`/assets/aistudio/GTA6_poster_090c2fad.webp`); set `""` to show the built-in vector sunset skyline |
 | `badge`, `kicker`, `title`, `release`, `headline`, `sub`, `cta` | Editable copy and target booking URL |
 
-- **Preview any date** without editing `CONFIG`: append `?promo_date=2026-12-01` (visible) or `?promo_date=2027-02-01` (expired/hidden) to `index.html`.
+- **Preview any date** without editing `CONFIG`: append `?promo_date=2026-12-17` (visible) or `?promo_date=2027-02-01` (expired/hidden) to `index.html`.
 
 ---
 

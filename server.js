@@ -6,7 +6,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const portArgIdx = process.argv.findIndex(a => a === '--port' || a.startsWith('--port='));
+const cliPort = portArgIdx === -1
+  ? NaN
+  : Number(process.argv[portArgIdx].includes('=') ? process.argv[portArgIdx].split('=')[1] : process.argv[portArgIdx + 1]);
+const PORT = cliPort || Number(process.env.PORT) || 3000;
 
 app.use(
   express.static(path.join(__dirname, 'public'), {
@@ -20,6 +24,13 @@ app.use(
   })
 );
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`LVL Gaming Café server running at http://0.0.0.0:${PORT}`);
+const server = app.listen(PORT, () => {
+  console.log(`LVL Gaming Café server running at http://localhost:${PORT}`);
 });
+
+for (const sig of ['SIGINT', 'SIGTERM']) {
+  process.on(sig, () => {
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 500).unref();
+  });
+}
